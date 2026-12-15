@@ -9,33 +9,29 @@
   <meta property="og:url" content="https://kherroubi-rami.github.io/" />
   <meta property="og:title" content="Rami Kherroubi — Embedded Systems &amp; Edge AI Engineer" />
   <meta property="og:description" content="Low-Level Systems, Custom ARM64 Embedded Linux, Kernel Drivers, Native ONNX Inference &amp; Spaceborne Edge AI." />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Rami Kherroubi — Embedded Systems &amp; Edge AI Engineer" />
-  <meta name="twitter:description" content="Low-Level Systems, Custom ARM64 Embedded Linux, Kernel Drivers, Native ONNX Inference &amp; Spaceborne Edge AI." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030407'/%3E%3Crect x='10' y='10' width='44' height='44' rx='6' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316161a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='12' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='22' fill='%23ffffff'%3ERK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-void: #030407;
-      --card-bg: #0a101e;
-      --card-bg-hover: #0e1629;
-      --glass-border: rgba(56, 189, 248, 0.24);
-      --glass-border-strong: rgba(56, 189, 248, 0.56);
-      --cyan: #38bdf8;
-      --cyan-bright: #7dd3fc;
-      --gold: #fbbf24;
-      --wired-red: #f43f5e;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-canvas: #16161a;
+      --bg-elevated: #1e1e24;
+      --bg-offset: #26262e;
+      --bg-inset: #131317;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.30);
+      --text-primary: #ffffff;
+      --text-body: #d4d4d8;
+      --text-muted: #9ca3af;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --nav-height: 58px;
-      --col-max: 680px;
-      --col-left: clamp(1.25rem, 4vw, 4rem);
+      --sidebar-width: 88px;
+      --mobile-header-h: 60px;
+      --content-max: 860px;
     }
 
     *, *::before, *::after {
@@ -45,847 +41,1113 @@
     }
 
     html {
-      background-color: var(--bg-void);
+      background-color: var(--bg-canvas);
       color: var(--text-primary);
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.75;
       overflow-x: hidden;
       scrollbar-width: thin;
-      scrollbar-color: rgba(56, 189, 248, 0.35) var(--bg-void);
+      scrollbar-color: #3f3f46 var(--bg-canvas);
     }
 
     body {
-      background-color: var(--bg-void);
+      background-color: var(--bg-canvas);
+      color: var(--text-body);
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Top Bar */
-    .top-nav {
+    /* =========================================================================
+       LEFT VERTICAL ICON / LABEL SIDEBAR (SNAPFOLIO DARK RAIL)
+       ========================================================================= */
+    .side-rail {
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      z-index: 50;
-      height: var(--nav-height);
+      bottom: 0;
+      width: var(--sidebar-width);
+      z-index: 60;
+      background: #121216;
+      border-right: 1px solid var(--border-subtle);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0 clamp(0.9rem, 3vw, 2.5rem);
-      background: rgba(4, 7, 15, 0.95);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 1.35rem 0.5rem;
     }
 
-    #scroll-progress-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1.5px;
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    .nav-left {
+    .rail-brand {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      min-width: 0;
-    }
-
-    .nav-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
       color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .nav-brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      flex-shrink: 0;
+    .rail-brand:hover {
+      border-color: #ffffff;
+      transform: translateY(-1px);
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
+    .rail-nav-list {
       list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      transition: color 0.2s ease;
-      padding: 0.35rem 0;
-      position: relative;
-      white-space: nowrap;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0%;
-      height: 1.5px;
-      background: var(--cyan);
-      transition: width 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: #ffffff;
-    }
-
-    .nav-links a.active::after,
-    .nav-links a:hover::after {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
       width: 100%;
     }
 
-    .nav-num {
-      color: var(--cyan);
-      margin-right: 0.25rem;
-    }
-
-    .nav-actions {
+    .rail-link {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
-    .nav-action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      font-weight: 500;
-      color: var(--text-primary);
+      justify-content: center;
+      gap: 0.28rem;
+      width: 68px;
+      padding: 0.58rem 0.25rem;
+      border-radius: 12px;
       text-decoration: none;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      padding: 0.38rem 0.65rem;
-      border-radius: 5px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .nav-action-btn:hover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.14);
-    }
-
-    .nav-action-btn.primary {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.5);
-      color: var(--cyan-bright);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
       font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: color 0.2s ease, background 0.2s ease;
     }
 
-    .nav-action-btn.primary:hover {
-      background: rgba(56, 189, 248, 0.24);
-      border-color: var(--cyan);
-      color: #ffffff;
-    }
-
-    .nav-action-btn svg {
-      width: 13px;
-      height: 13px;
+    .rail-link svg {
+      width: 18px;
+      height: 18px;
       stroke: currentColor;
       flex-shrink: 0;
     }
 
-    /* Desktop Right-Viewport Lain ASCII Stage (> 1024px) */
-    #desktop-ascii-stage {
-      position: fixed;
-      top: var(--nav-height);
-      right: 0;
-      bottom: 0;
-      left: calc(var(--col-left) + min(var(--col-max), 52vw) + 1rem);
-      z-index: 2;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 48%, rgba(14, 165, 233, 0.05) 0%, #030407 76%);
-      border-left: 1px solid rgba(56, 189, 248, 0.14);
+    .rail-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
     }
 
-    #desktop-ascii-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
+    .rail-link.active {
+      background: #ffffff;
+      color: #16161a;
+      font-weight: 700;
     }
 
-    /* Subtle CRT Scanlines Overlay */
-    .crt-scanlines {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0px,
-        rgba(255, 255, 255, 0) 2px,
-        rgba(3, 4, 7, 0.26) 3px,
-        rgba(3, 4, 7, 0.26) 4px
-      );
-      opacity: 0.65;
-    }
-
-    .stage-top-bar {
-      position: absolute;
-      top: 1rem;
-      left: 1.25rem;
-      right: 1.25rem;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      pointer-events: none;
-    }
-
-    .wired-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      color: var(--cyan-bright);
-      background: rgba(4, 7, 15, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 0.32rem 0.65rem;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .wired-pulse {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold);
-      animation: pulseGlow 1.8s infinite ease-in-out;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.45; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-
-    .skip-btn {
-      pointer-events: auto;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-      background: rgba(7, 11, 20, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 0.34rem 0.75rem;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: opacity 0.3s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .skip-btn:hover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.16);
-    }
-
-    .skip-btn.hidden-skip {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Mobile Non-Blocking Top Boot Deck (Only shown during 2.4s Intro / Replay on <= 1024px) */
-    #mobile-boot-deck {
-      display: none;
-    }
-
-    /* Integrated Compact ASCII Header inside Hero Card on Mobile/Tablet */
-    .hero-ascii-strip {
-      display: none;
-      position: relative;
-      width: 100%;
-      height: 92px;
-      margin-bottom: 1.05rem;
-      border-radius: 7px;
-      overflow: hidden;
-      background: #04070f;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.08);
-    }
-
-    #mobile-strip-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .strip-hud {
-      position: absolute;
-      top: 0.38rem;
-      left: 0.55rem;
-      right: 0.55rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.08em;
-      color: var(--cyan-bright);
-      pointer-events: none;
-      text-shadow: 0 1px 4px #030407;
-    }
-
-    .strip-hud span:last-child {
-      color: var(--gold);
-    }
-
-    /* Main UI Wrapper */
-    #portfolio-ui {
-      position: relative;
-      z-index: 10;
-    }
-
-    /* Side Progress Indicator (Desktop) */
-    .side-progress {
-      position: fixed;
-      right: 1.25rem;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 25;
+    .rail-cv-btn {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 1rem;
-    }
-
-    .side-dot-link {
-      display: flex;
       align-items: center;
-      gap: 0.55rem;
+      justify-content: center;
+      gap: 0.25rem;
+      width: 68px;
+      padding: 0.58rem 0.25rem;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      color: #ffffff;
       text-decoration: none;
-      font-family: var(--font-mono);
+      font-family: var(--font-display);
       font-size: 0.66rem;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      transition: color 0.2s ease;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .side-dot-label {
-      opacity: 0.6;
-      transition: opacity 0.2s ease;
+    .rail-cv-btn:hover {
+      background: #ffffff;
+      color: #16161a;
+      border-color: #ffffff;
     }
 
-    .side-dot-marker {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      background: transparent;
-      transition: all 0.2s ease;
+    .rail-cv-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
     }
 
-    .side-dot-link:hover .side-dot-label,
-    .side-dot-link.active .side-dot-label {
-      opacity: 1;
-      color: var(--cyan-bright);
-    }
-
-    .side-dot-link.active .side-dot-marker {
-      background: var(--cyan);
-      border-color: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      transform: scale(1.25);
-    }
-
-    /* Bottom Telemetry HUD */
-    .morph-telemetry {
+    /* Mobile Top Header (< 900px) */
+    .mobile-header {
+      display: none;
       position: fixed;
-      right: 1.5rem;
-      bottom: 1.15rem;
-      z-index: 35;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      background: rgba(10, 16, 30, 0.94);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.42rem 0.78rem;
-      border-radius: 6px;
-      display: flex;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--mobile-header-h);
+      z-index: 60;
+      background: rgba(18, 18, 22, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 1.15rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-brand {
+      display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      pointer-events: auto;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      text-decoration: none;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.98rem;
     }
 
-    .morph-telemetry strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .hud-btn {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.38);
-      padding: 0.2rem 0.52rem;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .hud-btn:hover {
-      background: rgba(251, 191, 36, 0.22);
-      border-color: var(--gold);
-    }
-
-    /* Left-Column Official CV Content */
-    .cv-container {
-      width: min(var(--col-max), 52vw);
-      margin-left: var(--col-left);
-      padding-top: calc(var(--nav-height) + 2.1rem);
-      padding-bottom: 6rem;
-    }
-
-    .cv-section {
-      margin-bottom: 4.25rem;
-      scroll-margin-top: calc(var(--nav-height) + 1.25rem);
-    }
-
-    .section-header {
-      display: flex;
+    .mobile-brand-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      display: inline-flex;
       align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 1.2rem;
+      justify-content: center;
+      font-size: 0.72rem;
     }
 
-    .section-index {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--cyan);
-      letter-spacing: 0.14em;
-      padding: 0.2rem 0.52rem;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      border-radius: 4px;
-      background: rgba(56, 189, 248, 0.08);
+    .mobile-cv-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.44rem 0.95rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #16161a;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .mobile-cv-pill svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+    }
+
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: var(--sidebar-width);
+      right: 0;
+      height: 2px;
+      z-index: 70;
+      background: #ffffff;
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       MAIN SHELL & GENEROUS READABILITY RHYTHM
+       ========================================================================= */
+    .main-shell {
+      margin-left: var(--sidebar-width);
+      padding: 0 clamp(1.35rem, 5vw, 3.5rem);
+    }
+
+    .content-column {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: clamp(4rem, 6.5vw, 5.5rem) 0;
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 1.5rem;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 1rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #16161a;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
     }
 
     .section-title {
-      font-size: 1.18rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.1vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
     }
 
-    .section-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(148, 163, 184, 0.35), transparent);
+    .section-lead {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text-body);
+      margin-bottom: 2.25rem;
+      max-width: 68ch;
     }
 
-    /* Solid High-Contrast Cards */
-    .glass-card {
-      background: var(--card-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 10px;
-      padding: 1.5rem 1.65rem;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .glass-card:hover {
-      background: var(--card-bg-hover);
-      border-color: var(--glass-border-strong);
-      transform: translateY(-2px);
-    }
-
-    .stack-gap {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    /* Hero / About Card */
-    .hero-name {
-      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: #ffffff;
-      margin-bottom: 0.38rem;
-    }
-
-    .hero-role {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--cyan);
-      letter-spacing: 0.03em;
-      margin-bottom: 0.42rem;
-    }
-
-    .hero-affiliation {
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.05rem;
-    }
-
-    .hero-affiliation strong {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .hero-bio {
-      font-size: 0.95rem;
-      color: #e2e8f0;
-      line-height: 1.66;
-      margin-bottom: 1.3rem;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .contact-btn {
+    /* Crisp White & Outline Pill Buttons */
+    .btn-white {
       display: inline-flex;
       align-items: center;
-      gap: 0.46rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-primary);
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.65rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #16161a;
+      border: 1px solid #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
       text-decoration: none;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      padding: 0.48rem 0.85rem;
-      border-radius: 6px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .contact-btn:hover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.14);
-      transform: translateY(-1px);
+    .btn-white:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
     }
 
-    .contact-btn.primary {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.52);
-      color: var(--cyan-bright);
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.65rem;
+      border-radius: 9999px;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
       font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .contact-btn svg {
-      width: 14px;
-      height: 14px;
-      stroke: var(--cyan);
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-white svg,
+    .btn-outline svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
       flex-shrink: 0;
     }
 
-    /* Experience, Education & Achievements */
-    .exp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.38rem;
+    /* =========================================================================
+       1. HERO SECTION (OFFSET LAYERED CARD + ZERO CLUTTER)
+       ========================================================================= */
+    .hero-section {
+      padding-top: clamp(3.5rem, 6vw, 5.25rem);
+      padding-bottom: clamp(4rem, 6.5vw, 5.5rem);
     }
 
-    .exp-title {
-      font-size: 1.04rem;
-      font-weight: 600;
+    .hero-header-block {
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 4.8vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
       color: #ffffff;
+      margin-bottom: 0.75rem;
     }
 
-    .exp-date {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
+    .hero-name-underline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-name-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 3px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    .hero-role {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.38rem);
       font-weight: 500;
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      padding: 0.18rem 0.52rem;
-      border-radius: 4px;
+      color: var(--text-body);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-role strong {
+      color: #ffffff;
+      font-weight: 700;
+      border-bottom: 2px solid #ffffff;
+      padding-bottom: 2px;
+    }
+
+    .hero-summary {
+      font-size: 1.05rem;
+      line-height: 1.78;
+      color: var(--text-body);
+      max-width: 64ch;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .icon-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-circle-btn:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      color: #16161a;
+    }
+
+    .icon-circle-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+    }
+
+    /* Offset Layered Hero Card */
+    .layered-card-wrap {
+      position: relative;
+      padding: 0 14px 14px 0;
+    }
+
+    .layered-card-back {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-offset);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      z-index: 1;
+    }
+
+    .layered-card-front {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      border-radius: 18px;
+      padding: clamp(1.5rem, 3vw, 2rem);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    .affiliations-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .affil-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    .affil-tag {
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .affil-title {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .affil-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .domain-cell {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+    }
+
+    .domain-cell-label {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .domain-cell-desc {
+      font-size: 0.85rem;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       2. ABOUT & MONOGRAM PROFILE CARD (NO PERSONAL PHOTO)
+       ========================================================================= */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .monogram-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.85rem 1.45rem;
+      text-align: center;
+    }
+
+    .rk-crest {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 1.15rem;
+      border-radius: 50%;
+      background: var(--bg-inset);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rk-crest-letters {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .rk-crest-sub {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 0.28rem;
+    }
+
+    .monogram-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .monogram-role {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .quick-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      text-align: left;
+    }
+
+    .quick-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .quick-contact-item:hover {
+      border-color: var(--border-strong);
+      background: #1b1b21;
+    }
+
+    .quick-contact-item svg {
+      width: 15px;
+      height: 15px;
+      stroke: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .quick-contact-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .exp-org {
-      font-family: var(--font-mono);
-      font-size: 0.79rem;
-      color: var(--cyan);
-      margin-bottom: 0.68rem;
+    .about-narrative p {
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--text-body);
+      margin-bottom: 1.15rem;
     }
 
-    .exp-list {
+    .edu-highlight-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.45rem 1.6rem;
+      margin-top: 1.35rem;
+    }
+
+    .edu-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-school {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .date-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-medium);
+      padding: 0.24rem 0.72rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    .edu-degree {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    /* =========================================================================
+       3. CLEAN SCANNABLE CARDS (EXPERIENCE, HONORS, PROJECTS)
+       ========================================================================= */
+    .cards-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .clean-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: clamp(1.5rem, 3vw, 1.95rem);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .clean-card:hover {
+      border-color: var(--border-medium);
+      transform: translateY(-2px);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-heading {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .card-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .clean-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.44rem;
-      font-size: 0.92rem;
-      color: #e2e8f0;
-      line-height: 1.6;
+      gap: 0.65rem;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: var(--text-body);
     }
 
-    .exp-list li {
+    .clean-list li {
       position: relative;
-      padding-left: 1rem;
+      padding-left: 1.2rem;
     }
 
-    .exp-list li::before {
-      content: '›';
+    .clean-list li::before {
+      content: '•';
       position: absolute;
       left: 0;
-      color: var(--cyan);
+      color: #ffffff;
       font-weight: 700;
     }
 
-    .achievements-list {
-      list-style: none;
+    .clean-list strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .clean-list code {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: #ffffff;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      padding: 0.1rem 0.42rem;
+      border-radius: 6px;
+    }
+
+    .honors-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.72rem;
-      margin-top: 0.3rem;
+      gap: 0.85rem;
+      margin-top: 0.65rem;
     }
 
-    .achievements-list li {
+    .honor-line {
       display: flex;
-      align-items: flex-start;
-      gap: 0.68rem;
-      font-size: 0.91rem;
-      color: #e2e8f0;
-      line-height: 1.55;
+      align-items: baseline;
+      gap: 0.85rem;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-body);
     }
 
-    .ach-badge {
+    .honor-pill {
       font-family: var(--font-mono);
-      font-size: 0.67rem;
-      font-weight: 600;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      padding: 0.16rem 0.46rem;
-      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #16161a;
+      background: #ffffff;
+      padding: 0.2rem 0.62rem;
+      border-radius: 9999px;
       white-space: nowrap;
-      margin-top: 0.12rem;
+      flex-shrink: 0;
     }
 
-    .ach-badge.gold {
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.1);
-      border-color: rgba(251, 191, 36, 0.35);
+    .honor-pill.subtle {
+      color: #ffffff;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-medium);
     }
 
-    /* Projects */
-    .project-top {
+    /* Project Domain Filter Pills */
+    .filter-row {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: 0.48rem;
+      margin-bottom: 1.75rem;
     }
 
-    .project-title {
-      font-size: 1.05rem;
+    .filter-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 9999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-body);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
       font-weight: 600;
-      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .metric-badge {
+    .filter-btn:hover {
+      color: #ffffff;
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: #16161a;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    .project-item[hidden] {
+      display: none;
+    }
+
+    .role-pill-white {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #030407;
-      background: linear-gradient(135deg, #bae6fd, var(--cyan));
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #16161a;
+      background: #ffffff;
+      padding: 0.26rem 0.75rem;
+      border-radius: 9999px;
       white-space: nowrap;
     }
 
-    .metric-badge.gold {
-      background: linear-gradient(135deg, #fde68a, var(--gold));
+    .role-pill-private {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-strong);
+      padding: 0.26rem 0.75rem;
+      border-radius: 9999px;
+      white-space: nowrap;
     }
 
-    .project-tech {
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .stack-pill {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--cyan);
-      margin-bottom: 0.68rem;
-      line-height: 1.5;
+      font-size: 0.75rem;
+      color: var(--text-body);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      padding: 0.24rem 0.65rem;
+      border-radius: 8px;
     }
 
     .project-actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 0.9rem;
-      padding-top: 0.78rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--border-subtle);
     }
 
-    .repo-link-btn {
+    .repo-pill-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--cyan-bright);
+      gap: 0.45rem;
+      padding: 0.44rem 0.95rem;
+      border-radius: 9999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-medium);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
       text-decoration: none;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.32rem 0.68rem;
-      border-radius: 5px;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .repo-link-btn:hover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.16);
-      transform: translateY(-1px);
+    .repo-pill-link:hover {
+      background: #ffffff;
+      color: #16161a;
+      border-color: #ffffff;
     }
 
-    .repo-link-btn svg {
-      width: 13px;
-      height: 13px;
+    .repo-pill-link svg {
+      width: 14px;
+      height: 14px;
       stroke: currentColor;
     }
 
-    .telemetry-drawer {
+    .bench-drawer {
       width: 100%;
-      margin-top: 0.2rem;
     }
 
-    .telemetry-drawer summary {
+    .bench-drawer summary {
       list-style: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
+      padding: 0.44rem 0.95rem;
+      border-radius: 9999px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      padding: 0.32rem 0.68rem;
-      border-radius: 5px;
       cursor: pointer;
       user-select: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .telemetry-drawer summary::-webkit-details-marker {
+    .bench-drawer summary::-webkit-details-marker {
       display: none;
     }
 
-    .telemetry-drawer summary:hover {
-      border-color: var(--gold);
-      background: rgba(251, 191, 36, 0.16);
+    .bench-drawer summary:hover {
+      color: #ffffff;
+      border-color: var(--border-strong);
     }
 
-    .telemetry-drawer[open] summary {
-      margin-bottom: 0.58rem;
+    .bench-drawer[open] summary {
+      color: #ffffff;
+      border-color: var(--border-strong);
+      margin-bottom: 0.85rem;
     }
 
-    .telemetry-log {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      line-height: 1.58;
-      color: #cbd5e1;
-      background: #04070f;
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-left: 2.5px solid var(--cyan);
-      border-radius: 6px;
-      padding: 0.72rem 0.88rem;
+    .bench-table-wrap {
       overflow-x: auto;
-      white-space: pre;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
     }
 
-    /* Skills */
-    .skill-axis-title {
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 0.8rem;
+      font-size: 0.76rem;
+      color: var(--text-body);
     }
 
-    .skill-tags {
+    .bench-table th,
+    .bench-table td {
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .bench-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bench-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .bench-table td strong {
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       4. TECHNICAL SKILLS GRID (2x2 CLEAN CARDS)
+       ========================================================================= */
+    .skills-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .skill-cat-title {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.95rem;
+    }
+
+    .skill-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.48rem;
+      gap: 0.5rem;
     }
 
-    .skill-tag {
+    .skill-chip {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-primary);
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      padding: 0.35rem 0.68rem;
-      border-radius: 6px;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      font-size: 0.78rem;
+      color: var(--text-body);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      padding: 0.42rem 0.78rem;
+      border-radius: 10px;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
-    .skill-tag:hover {
-      border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.14);
+    .skill-chip:hover {
+      color: #ffffff;
+      border-color: var(--border-strong);
+    }
+
+    /* =========================================================================
+       5. CONTACT & FOOTER
+       ========================================================================= */
+    .contact-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: clamp(2rem, 4vw, 2.85rem);
+      text-align: center;
+    }
+
+    .contact-panel h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-panel p {
+      font-size: 1rem;
+      color: var(--text-body);
+      max-width: 54ch;
+      margin: 0 auto 1.75rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .contact-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .contact-links-row a {
+      color: #ffffff;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-medium);
+      padding-bottom: 2px;
+    }
+
+    .contact-links-row a:hover {
+      border-color: #ffffff;
+    }
+
+    .footer-bar {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
     /* Toast */
     #toast {
       position: fixed;
-      bottom: 4.1rem;
+      bottom: 1.75rem;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      z-index: 60;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: #ffffff;
-      background: rgba(10, 16, 30, 0.96);
-      border: 1px solid var(--cyan);
-      padding: 0.52rem 1.05rem;
-      border-radius: 6px;
+      z-index: 100;
+      background: #ffffff;
+      color: #16161a;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -897,500 +1159,676 @@
     }
 
     /* =========================================================================
-       MOBILE & TABLET RESPONSIVE LAYOUT (<= 1024px)
-       - Zero push-down: Hero card + Download CV visible immediately above fold
-       - Integrated 92px interactive Lain ASCII strip inside Hero card
-       - Non-blocking 2.4s Lain Boot Deck on initial load / [ REPLAY ]
+       RESPONSIVE BREAKPOINTS
        ========================================================================= */
-    @media (max-width: 1024px) {
-      #desktop-ascii-stage {
+    @media (max-width: 900px) {
+      .side-rail {
         display: none;
       }
 
-      .hero-ascii-strip {
-        display: block;
+      .mobile-header {
+        display: flex;
       }
 
-      /* Non-blocking top CRT boot overlay that collapses cleanly after 2.4s */
-      #mobile-boot-deck {
-        display: block;
-        position: fixed;
-        top: var(--nav-height);
+      #scroll-progress-bar {
         left: 0;
-        right: 0;
-        height: 205px;
-        z-index: 45;
-        background: rgba(3, 4, 7, 0.96);
-        border-bottom: 1px solid rgba(56, 189, 248, 0.42);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82);
-        overflow: hidden;
-        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        top: var(--mobile-header-h);
       }
 
-      #mobile-boot-deck.boot-collapsed {
-        transform: translateY(-105%);
-        opacity: 0;
-        pointer-events: none;
+      .main-shell {
+        margin-left: 0;
+        padding-top: var(--mobile-header-h);
       }
 
-      #mobile-boot-canvas {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-
-      .cv-container {
-        width: 100%;
-        max-width: 720px;
-        margin-left: auto;
-        margin-right: auto;
-        padding-top: calc(var(--nav-height) + 1rem);
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-bottom: 5rem;
-      }
-
-      .side-progress {
-        display: none;
-      }
-
-      .morph-telemetry {
-        left: 0.75rem;
-        right: 0.75rem;
-        bottom: 0.65rem;
-        justify-content: space-between;
-        font-size: 0.63rem;
-        padding: 0.38rem 0.68rem;
+      .about-layout {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 860px) {
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .nav-action-btn .btn-label-hide-sm {
-        display: none;
-      }
-
-      .glass-card {
-        padding: 1.15rem 1.05rem;
-      }
-
-      .cv-section {
-        margin-bottom: 2.85rem;
+    @media (max-width: 680px) {
+      .affiliations-row,
+      .domains-grid,
+      .skills-two-col {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Top Bar -->
-  <nav class="top-nav" aria-label="Primary Navigation">
-    <div class="nav-left">
-      <a href="#about" class="nav-brand">
-        <span class="nav-brand-dot" aria-hidden="true"></span>
-        <span>RAMI KHERROUBI</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#about" data-section="about" class="active"><span class="nav-num">01</span>ABOUT</a></li>
-        <li><a href="#experience" data-section="experience"><span class="nav-num">02</span>EXPERIENCE</a></li>
-        <li><a href="#projects" data-section="projects"><span class="nav-num">03</span>PROJECTS</a></li>
-        <li><a href="#skills" data-section="skills"><span class="nav-num">04</span>SKILLS</a></li>
+  <!-- Desktop Left Vertical Icon/Label Sidebar -->
+  <aside class="side-rail" aria-label="Primary Sidebar Navigation">
+    <a href="#hero" class="rail-brand" title="Rami Kherroubi">RK</a>
+
+    <nav>
+      <ul class="rail-nav-list">
+        <li>
+          <a href="#hero" class="rail-link active" data-section="hero">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="rail-link" data-section="about">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            <span>About</span>
+          </a>
+        </li>
+        <li>
+          <a href="#experience" class="rail-link" data-section="experience">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Career</span>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="rail-link" data-section="projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Projects</span>
+          </a>
+        </li>
+        <li>
+          <a href="#skills" class="rail-link" data-section="skills">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
+            <span>Skills</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="rail-link" data-section="contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Contact</span>
+          </a>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="nav-actions">
-      <a href="./Rami_Kherroubi_CV.pdf" download="Rami_Kherroubi_CV.pdf" class="nav-action-btn primary">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Download CV (PDF)</span>
-      </a>
-      <button type="button" id="top-copy-email-btn" class="nav-action-btn" title="Copy hanrikherroubi@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span class="btn-label-hide-sm">Copy Email</span>
-      </button>
-      <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="nav-action-btn" title="GitHub">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-        <span class="btn-label-hide-sm">GitHub</span>
-      </a>
-      <a href="https://linkedin.com/in/rami-kherroubi-6a76a23b6" target="_blank" rel="noopener noreferrer" class="nav-action-btn" title="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        <span class="btn-label-hide-sm">LinkedIn</span>
-      </a>
-    </div>
-    <div id="scroll-progress-bar" aria-hidden="true"></div>
-  </nav>
-
-  <!-- Desktop Right-Viewport Lain ASCII Stage -->
-  <aside id="desktop-ascii-stage" aria-label="Interactive Lain Wired ASCII Telemetry Stage">
-    <div class="stage-top-bar">
-      <div class="wired-tag">
-        <span class="wired-pulse"></span>
-        <span id="desktop-stage-label">LAYER-07 // THE WIRED — NAVI TELEMETRY</span>
-      </div>
-      <button id="desktop-skip-btn" class="skip-btn" type="button">SKIP &rarr;</button>
-    </div>
-    <canvas id="desktop-ascii-canvas"></canvas>
-    <div class="crt-scanlines" aria-hidden="true"></div>
+    <a href="./Rami_Kherroubi_CV.pdf" download="Rami_Kherroubi_CV.pdf" class="rail-cv-btn" title="Download Official CV (PDF)">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>CV PDF</span>
+    </a>
   </aside>
 
-  <!-- Mobile Non-Blocking Lain Boot Deck (Auto-collapses after 2.4s into the compact Hero strip) -->
-  <div id="mobile-boot-deck" aria-label="Lain Wired ASCII Boot Sequence">
-    <div class="stage-top-bar">
-      <div class="wired-tag">
-        <span class="wired-pulse"></span>
-        <span>NAVI // PROTOCOL 7</span>
-      </div>
-      <button id="mobile-skip-btn" class="skip-btn" type="button">SKIP &rarr;</button>
-    </div>
-    <canvas id="mobile-boot-canvas"></canvas>
-    <div class="crt-scanlines" aria-hidden="true"></div>
-  </div>
+  <!-- Mobile Top Header (< 900px) -->
+  <header class="mobile-header">
+    <a href="#hero" class="mobile-brand">
+      <span class="mobile-brand-box">RK</span>
+      <span>Rami Kherroubi</span>
+    </a>
+    <a href="./Rami_Kherroubi_CV.pdf" download="Rami_Kherroubi_CV.pdf" class="mobile-cv-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Download CV</span>
+    </a>
+  </header>
 
-  <!-- Main Portfolio UI -->
-  <div id="portfolio-ui">
-    <aside class="side-progress" aria-label="Section Progress">
-      <a href="#about" class="side-dot-link active" data-section="about">
-        <span class="side-dot-label">01 ABOUT</span>
-        <span class="side-dot-marker"></span>
-      </a>
-      <a href="#experience" class="side-dot-link" data-section="experience">
-        <span class="side-dot-label">02 EXPERIENCE</span>
-        <span class="side-dot-marker"></span>
-      </a>
-      <a href="#projects" class="side-dot-link" data-section="projects">
-        <span class="side-dot-label">03 PROJECTS</span>
-        <span class="side-dot-marker"></span>
-      </a>
-      <a href="#skills" class="side-dot-link" data-section="skills">
-        <span class="side-dot-label">04 SKILLS</span>
-        <span class="side-dot-marker"></span>
-      </a>
-    </aside>
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
 
-    <!-- Bottom Telemetry HUD -->
-    <div class="morph-telemetry">
-      <span>WIRED: <strong id="telemetry-mode">POWERLINES</strong></span>
-      <span>|</span>
-      <span>SCROLL: <strong id="telemetry-pct">0%</strong></span>
-      <button type="button" id="replay-seq-btn" class="hud-btn" title="Replay Lain ASCII Intro">[ REPLAY ]</button>
-    </div>
+  <main class="main-shell">
+    <div class="content-column">
 
-    <!-- Left-Column Official CV Content -->
-    <main class="cv-container">
+      <!-- =====================================================================
+           1. HERO SECTION
+           ===================================================================== -->
+      <section id="hero" class="hero-section">
+        <div class="hero-header-block">
+          <h1 class="hero-name">
+            <span class="hero-name-underline">Rami</span> Kherroubi
+          </h1>
+          <p class="hero-role">
+            Embedded Systems &amp; <strong>Edge AI Engineer</strong> (Student)
+          </p>
+          <p class="hero-summary">
+            Autonomous &amp; Embedded Systems Engineering student (2CS) at NHSAST specializing in Low-Level Systems, custom ARM64 Embedded Linux, and SWaP-C Edge AI for spaceborne remote sensing.
+          </p>
 
-      <!-- 01 ABOUT & EDUCATION -->
-      <section id="about" class="cv-section">
-        <div class="section-header">
-          <span class="section-index">01</span>
-          <h2 class="section-title">About</h2>
-          <div class="section-line"></div>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-white">View Engineering Work</a>
+            <a href="./Rami_Kherroubi_CV.pdf" download="Rami_Kherroubi_CV.pdf" class="btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download CV (PDF)</span>
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="icon-circle-btn" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/rami-kherroubi-6a76a23b6" target="_blank" rel="noopener noreferrer" class="icon-circle-btn" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <button type="button" id="hero-copy-btn" class="icon-circle-btn" aria-label="Copy Email" title="Copy Email (hanrikherroubi@gmail.com)">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="stack-gap">
-          <div class="glass-card">
-            <!-- Mobile/Tablet Compact 92px Interactive Lain ASCII Strip (Zero Push-Down) -->
-            <div class="hero-ascii-strip" aria-hidden="true">
-              <canvas id="mobile-strip-canvas"></canvas>
-              <div class="crt-scanlines"></div>
-              <div class="strip-hud">
-                <span>// LAYER-07 :: THE WIRED</span>
-                <span id="strip-mode-label">POWERLINES [60FPS]</span>
+        <!-- Offset Layered Hero Card -->
+        <div class="layered-card-wrap">
+          <div class="layered-card-back" aria-hidden="true"></div>
+          <div class="layered-card-front">
+            <div class="affiliations-row">
+              <div class="affil-box">
+                <span class="affil-tag">NHSAST</span>
+                <div>
+                  <div class="affil-title">Autonomous Systems School</div>
+                  <div class="affil-sub">Sidi Abdellah, Algiers &bull; 2CS Cycle</div>
+                </div>
+              </div>
+              <div class="affil-box">
+                <span class="affil-tag">RAeS UK</span>
+                <div>
+                  <div class="affil-title">Royal Aeronautical Society</div>
+                  <div class="affil-sub">Student Affiliate Member, UK</div>
+                </div>
               </div>
             </div>
 
-            <h1 class="hero-name">Rami Kherroubi</h1>
-            <div class="hero-role">Embedded Systems &amp; Edge AI Engineer (Student)</div>
-            <div class="hero-affiliation">
-              Algiers, Algeria &bull; Engineering Cycle (2CS) &mdash; <strong>National Higher School of Autonomous Systems Technology (NHSAST)</strong>
+            <div class="domains-grid">
+              <div class="domain-cell">
+                <div class="domain-cell-label">Embedded Linux &amp; Kernel</div>
+                <div class="domain-cell-desc">Custom ARM64 Linux stacks, BusyBox rootfs, and C character drivers.</div>
+              </div>
+              <div class="domain-cell">
+                <div class="domain-cell-label">Spaceborne Remote Sensing</div>
+                <div class="domain-cell-desc">Multispectral image registration, change detection, and SWaP-C design.</div>
+              </div>
+              <div class="domain-cell">
+                <div class="domain-cell-label">Bare-Metal Edge AI</div>
+                <div class="domain-cell-desc">Native C++ ONNX inference, INT8 quantization, and TinyML DSP.</div>
+              </div>
+              <div class="domain-cell">
+                <div class="domain-cell-label">Real-Time UAV &amp; Security</div>
+                <div class="domain-cell-desc">FreeRTOS flight control, 6-DOF SIL simulation, and hardware HMAC.</div>
+              </div>
             </div>
-            <p class="hero-bio">
-              Autonomous &amp; Embedded Systems Engineering student (2CS) at NHSAST with deep hands-on experience in Low-Level Systems, Embedded Linux, and Edge AI for space applications. Two-time intern at the Algerian Space Agency (ASAL), focusing on SWaP-C optimization and satellite image processing. Proven ability to engineer complex systems from scratch, including a custom ARM64 Linux stack, kernel drivers, and native ONNX inference engines. Student Affiliate Member at the Royal Aeronautical Society (RAeS), UK.
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           2. ABOUT & EDUCATION
+           ===================================================================== -->
+      <section id="about">
+        <span class="section-pill">About &amp; Education</span>
+        <h2 class="section-title">Building Deterministic Systems From Silicon to Orbit</h2>
+
+        <div class="about-layout">
+          <!-- Geometric RK Monogram Card (No Personal Photo) -->
+          <aside class="monogram-card">
+            <div class="rk-crest" aria-hidden="true">
+              <span class="rk-crest-letters">RK</span>
+              <span class="rk-crest-sub">2CS &bull; ENG</span>
+            </div>
+            <div class="monogram-name">Rami Kherroubi</div>
+            <div class="monogram-role">Algiers, Algeria &bull; NHSAST</div>
+
+            <div class="quick-contact-list">
+              <button type="button" id="profile-copy-btn" class="quick-contact-item" title="Click to copy email">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span class="quick-contact-text">hanrikherroubi@gmail.com</span>
+              </button>
+              <a href="tel:+213552134925" class="quick-contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span class="quick-contact-text">+213 552 13 49 25</span>
+              </a>
+            </div>
+          </aside>
+
+          <!-- Readable Biography & Education Card -->
+          <div class="about-narrative">
+            <p>
+              I am an Autonomous &amp; Embedded Systems Engineering student (2CS) at the <strong>National Higher School of Autonomous Systems Technology (NHSAST)</strong> focused on low-level operating systems, embedded Linux, and on-device machine learning for aerospace and robotics.
+            </p>
+            <p>
+              As a two-time intern at the <strong>Algerian Space Agency (ASAL)</strong> and <strong>Satellite Development Center (CDS)</strong>, I worked on satellite image processing and SWaP-C optimization—and built complete systems from scratch including custom ARM64 kernels, character device drivers, and bare-metal C++ inference pipelines.
             </p>
 
-            <div class="contact-row">
-              <a href="./Rami_Kherroubi_CV.pdf" download="Rami_Kherroubi_CV.pdf" class="contact-btn primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download CV (PDF)
-              </a>
-              <a href="mailto:hanrikherroubi@gmail.com" class="contact-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                hanrikherroubi@gmail.com
-              </a>
-              <button type="button" id="copy-email-btn" class="contact-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                Copy Email
-              </button>
-              <a href="tel:+213552134925" class="contact-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                +213 552 13 49 25
-              </a>
+            <div class="edu-highlight-card">
+              <div class="edu-top">
+                <div class="edu-school">National Higher School of Autonomous Systems Technology (NHSAST)</div>
+                <span class="date-chip">Sep 2023 &ndash; Present</span>
+              </div>
+              <div class="edu-degree">Engineering Cycle in Autonomous and Embedded Systems (2CS) &bull; Sidi Abdellah, Algiers</div>
+              <ul class="clean-list">
+                <li><strong>Coursework:</strong> Operating Systems, Microprocessors, Embedded Linux, ARM/x86 Assembly, Machine Learning, Signal Processing, Quantum Computing.</li>
+                <li><strong>Languages:</strong> Arabic (Native), English (Intermediate to Advanced), French (Intermediate).</li>
+              </ul>
             </div>
           </div>
-
-          <article class="glass-card">
-            <div class="exp-top">
-              <h3 class="exp-title">National Higher School of Autonomous Systems Technology (NHSAST)</h3>
-              <span class="exp-date">Sep 2023 &ndash; Present</span>
-            </div>
-            <div class="exp-org">Sidi Abdellah, Algiers, Algeria</div>
-            <ul class="exp-list">
-              <li><strong>Degree:</strong> Engineering Cycle in Autonomous and Embedded Systems (currently 2CS).</li>
-              <li><strong>Relevant Coursework:</strong> Operating Systems, Microprocessors, Embedded Linux, ARM/x86 Assembly, Machine Learning, Signal Processing, Quantum Computing.</li>
-              <li><strong>Languages:</strong> Arabic (Native) | English (Intermediate to Advanced) | French (Intermediate)</li>
-            </ul>
-          </article>
         </div>
       </section>
 
-      <!-- 02 EXPERIENCE, AWARDS & MEMBERSHIPS -->
-      <section id="experience" class="cv-section">
-        <div class="section-header">
-          <span class="section-index">02</span>
-          <h2 class="section-title">Experience &amp; Honors</h2>
-          <div class="section-line"></div>
-        </div>
+      <!-- =====================================================================
+           3. EXPERIENCE & HONORS
+           ===================================================================== -->
+      <section id="experience">
+        <span class="section-pill">Experience &amp; Honors</span>
+        <h2 class="section-title">Space Agency Internships &amp; Recognition</h2>
+        <p class="section-lead">
+          Hands-on research and engineering internships in remote sensing, transfer learning, and constrained orbital computing.
+        </p>
 
-        <div class="stack-gap">
-          <article class="glass-card">
-            <div class="exp-top">
-              <h3 class="exp-title">Spaceborne Edge AI and Remote Sensing Intern</h3>
-              <span class="exp-date">Sep 2026</span>
+        <div class="cards-column">
+          <article class="clean-card">
+            <div class="card-top-row">
+              <h3 class="card-heading">Spaceborne Edge AI and Remote Sensing Intern</h3>
+              <span class="date-chip">Sep 2026</span>
             </div>
-            <div class="exp-org">Satellite Development Center (CDS) / ASAL, Oran, Algeria</div>
-            <ul class="exp-list">
-              <li>Developed an image processing system for remote sensing, covering image registration, change detection, and multi-temporal analysis.</li>
-              <li>Optimized algorithms for strict SWaP-C (Size, Weight, Power, and Cost) constraints required for spaceborne deployment.</li>
+            <div class="card-subtitle">Satellite Development Center (CDS) / ASAL &bull; Oran, Algeria</div>
+            <ul class="clean-list">
+              <li>Developed a remote sensing image processing pipeline covering image registration, change detection, and multi-temporal analysis.</li>
+              <li>Optimized algorithms to meet strict SWaP-C (Size, Weight, Power, and Cost) constraints for spaceborne hardware deployment.</li>
             </ul>
           </article>
 
-          <article class="glass-card">
-            <div class="exp-top">
-              <h3 class="exp-title">Embedded AI and Remote Sensing Intern</h3>
-              <span class="exp-date">Mar 2026</span>
+          <article class="clean-card">
+            <div class="card-top-row">
+              <h3 class="card-heading">Embedded AI and Remote Sensing Intern</h3>
+              <span class="date-chip">Mar 2026</span>
             </div>
-            <div class="exp-org">Algerian Space Agency (ASAL), Algiers, Algeria</div>
-            <ul class="exp-list">
-              <li>Selected for the highly competitive internship program after winning a competition in space fundamentals and signal analysis.</li>
-              <li>Completed intensive training in deep learning, transfer learning, and Edge AI methodologies tailored for space applications.</li>
+            <div class="card-subtitle">Algerian Space Agency (ASAL) &bull; Algiers, Algeria</div>
+            <ul class="clean-list">
+              <li>Selected for the competitive internship program after winning 1st place in a national competition on space fundamentals and signal analysis.</li>
+              <li>Completed intensive training in deep learning, transfer learning, and Edge AI methodologies tailored for orbital applications.</li>
             </ul>
           </article>
 
-          <article class="glass-card">
-            <div class="exp-top">
-              <h3 class="exp-title">Awards, Certifications &amp; Professional Memberships</h3>
+          <article class="clean-card">
+            <div class="card-top-row">
+              <h3 class="card-heading">Awards, Memberships &amp; Certifications</h3>
             </div>
-            <ul class="achievements-list">
-              <li>
-                <span class="ach-badge gold">1ST PLACE</span>
+            <div class="honors-stack">
+              <div class="honor-line">
+                <span class="honor-pill">1ST PLACE</span>
                 <span><strong>Winner</strong>, Competition in Space Fundamentals and Signal Analysis (2025)</span>
-              </li>
-              <li>
-                <span class="ach-badge">RAeS UK</span>
-                <span><strong>Student Affiliate Member</strong>, Royal Aeronautical Society (RAeS), UK &amp; Member, RAeS Young Persons Network (YPN)</span>
-              </li>
-              <li>
-                <span class="ach-badge">IEEE AESS</span>
-                <span><strong>Attendee</strong>, IEEE AESS &ldquo;Radar Sensing &amp; Next-Gen Systems&rdquo; Conference (Nov 2026)</span>
-              </li>
-              <li>
-                <span class="ach-badge">CERT</span>
-                <span>Advanced AI for Space Applications, ASAL (Apr 2026) &bull; Participant, FAST Competition &ndash; Autonomous Line Follower Robot (Feb 2026) &bull; GitHub Foundations Track, DataCamp (2026)</span>
-              </li>
-            </ul>
+              </div>
+              <div class="honor-line">
+                <span class="honor-pill subtle">RAeS UK</span>
+                <span><strong>Student Affiliate Member</strong>, Royal Aeronautical Society (RAeS), UK</span>
+              </div>
+              <div class="honor-line">
+                <span class="honor-pill subtle">CERTS</span>
+                <span>Advanced AI for Space Applications (ASAL, Apr 2026) &bull; Participant, FAST Competition &ndash; Autonomous Line Follower Robot (Feb 2026) &bull; GitHub Foundations Track (DataCamp, 2026)</span>
+              </div>
+            </div>
           </article>
         </div>
       </section>
 
-      <!-- 03 PROJECTS -->
-      <section id="projects" class="cv-section">
-        <div class="section-header">
-          <span class="section-index">03</span>
-          <h2 class="section-title">Key Engineering Projects</h2>
-          <div class="section-line"></div>
+      <!-- =====================================================================
+           4. KEY ENGINEERING PROJECTS (CLEAN 2-BULLET SUMMARIES + OPTIONAL BENCHMARKS)
+           ===================================================================== -->
+      <section id="projects">
+        <span class="section-pill">Engineering Work</span>
+        <h2 class="section-title">Key Projects</h2>
+        <p class="section-lead">
+          Focused summaries of my systems, aerospace, security, and Edge AI builds. Expand any benchmark drawer for hardware measurements.
+        </p>
+
+        <div class="filter-row" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="space-ai">Space &amp; Edge AI</button>
+          <button type="button" class="filter-btn" data-filter="kernel-sec">Kernel &amp; Security</button>
+          <button type="button" class="filter-btn" data-filter="uav-embedded">UAV &amp; Embedded</button>
         </div>
 
-        <div class="stack-gap">
-          <article class="glass-card">
-            <div class="project-top">
-              <h3 class="project-title">Custom Embedded Linux with Bare-Metal C++ ONNX Inference</h3>
-              <span class="metric-badge">95.14% ACCURACY</span>
+        <div class="cards-column">
+          <!-- 1. Custom Embedded Linux & Bare-Metal C++ ONNX Inference -->
+          <article class="clean-card project-item" data-tags="space-ai kernel-sec">
+            <div class="card-top-row">
+              <h3 class="card-heading">Custom Embedded Linux &amp; Bare-Metal C++ ONNX Inference</h3>
+              <span class="role-pill-white">KERNEL &amp; ONNX</span>
             </div>
-            <div class="project-tech">C++ &bull; Linux Kernel 6.6 &bull; ARM64 &bull; QEMU &bull; BusyBox &bull; Dropbear SSH</div>
-            <ul class="exp-list">
-              <li>Engineered a complete embedded Linux stack from scratch (without Yocto or Buildroot) by cross-compiling Linux 6.6, building a BusyBox root filesystem, and integrating Dropbear SSH.</li>
-              <li>Developed a custom Linux character-device kernel driver (<code>/dev/tile</code>) in C to securely receive 6-band multispectral satellite tiles via <code>copy_to_user</code>.</li>
-              <li>Built a native C++ inference application using ONNX Runtime (handling HWC to NCHW conversion manually), eliminating Python dependencies and achieving <strong>95.14% classification accuracy</strong> in QEMU.</li>
+            <div class="stack-row">
+              <span class="stack-pill">ARM64</span>
+              <span class="stack-pill">Linux 6.6</span>
+              <span class="stack-pill">C++</span>
+              <span class="stack-pill">ONNX Runtime</span>
+              <span class="stack-pill">BusyBox &amp; Dropbear</span>
+            </div>
+            <ul class="clean-list">
+              <li>Built a custom ARM64 Linux 6.6 stack from scratch (without Yocto or Buildroot) with BusyBox, Dropbear SSH, and a <code>/dev/tile</code> C character device driver (<code>copy_to_user</code>) for 6-band multispectral tiles.</li>
+              <li>Engineered a zero-Python native C++ ONNX Runtime application with manual HWC-to-NCHW tensor formatting, achieving <strong>95.14% classification accuracy</strong> in QEMU.</li>
             </ul>
             <div class="project-actions">
-              <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="repo-link-btn">
+              <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="repo-pill-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                GitHub Profile &rarr;
+                <span>GitHub Profile &rarr;</span>
               </a>
-              <details class="telemetry-drawer">
-                <summary>[ INSPECT TELEMETRY // /dev/tile ]</summary>
-                <pre class="telemetry-log">KERNEL : Linux 6.6 (Cross-Compiled ARM64 / QEMU) | Zero Yocto/Buildroot
-ROOTFS : BusyBox + Dropbear SSH
-DRIVER : /dev/tile (C Character Device, copy_to_user -&gt; user space)
-INPUT  : 6-Band Multispectral Satellite Tiles (Manual HWC -&gt; NCHW)
-ENGINE : Native C++ ONNX Runtime (No Python) | Accuracy: 95.14%</pre>
+              <details class="bench-drawer">
+                <summary>View Benchmarks &amp; Specs</summary>
+                <div class="bench-table-wrap">
+                  <table class="bench-table">
+                    <thead>
+                      <tr><th>Subsystem</th><th>Implementation</th><th>Verified Result</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Kernel &amp; RootFS</td><td>Cross-compiled Linux 6.6 + BusyBox + Dropbear</td><td>Bootable ARM64 QEMU target</td></tr>
+                      <tr><td>Kernel Driver</td><td><code>/dev/tile</code> C character driver</td><td>Safe 6-band tile transfer via <code>copy_to_user</code></td></tr>
+                      <tr><td>Inference Engine</td><td>Native C++ ONNX Runtime (no Python)</td><td><strong>95.14%</strong> classification accuracy</td></tr>
+                    </tbody>
+                  </table>
+                </div>
               </details>
             </div>
           </article>
 
-          <article class="glass-card">
-            <div class="project-top">
-              <h3 class="project-title">Edge AI Voice Chatbot (TinyML and Audio DSP)</h3>
-              <span class="metric-badge gold">ON-DEVICE DS-CNN</span>
+          <!-- 2. EuroSAT 6-Band MobileNetV3 (INT8 ONNX) for CubeSat Inference -->
+          <article class="clean-card project-item" data-tags="space-ai">
+            <div class="card-top-row">
+              <h3 class="card-heading">EuroSAT 6-Band MobileNetV3 (INT8 ONNX) for CubeSat Inference</h3>
+              <span class="role-pill-white">CUBESAT VISION</span>
             </div>
-            <div class="project-tech">Raspberry Pi Pico 2 W (RP2350) &bull; C++ &bull; TensorFlow Lite Micro &bull; UDP</div>
-            <ul class="exp-list">
-              <li>Developed a low-latency on-device voice assistant using a DS-CNN model.</li>
-              <li>Implemented a full on-device audio DSP pipeline (Butterworth low-pass filter, FFT, MFCC).</li>
-              <li>Designed a custom UDP streaming stack to exchange raw audio and quantized predictions with a host PC.</li>
+            <div class="stack-row">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">PyTorch</span>
+              <span class="stack-pill">ONNX INT8</span>
+              <span class="stack-pill">Sentinel-2</span>
+            </div>
+            <ul class="clean-list">
+              <li>Adapted MobileNetV3-Large for 6 Sentinel-2 spectral bands (B2, B3, B4, B8, B11, B12) and applied percentile-calibrated Static INT8 quantization for CPU-only on-board computers.</li>
+              <li>Compressed the model to <strong>3.57 MB</strong> with <strong>1.40 ms</strong> median CPU latency while maintaining <strong>96.74%</strong> test accuracy on EuroSAT.</li>
             </ul>
             <div class="project-actions">
-              <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="repo-link-btn">
+              <a href="https://github.com/KHERROUBI-rami/remote-sensing" target="_blank" rel="noopener noreferrer" class="repo-pill-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                GitHub Profile &rarr;
+                <span>KHERROUBI-rami/remote-sensing &rarr;</span>
               </a>
-              <details class="telemetry-drawer">
-                <summary>[ INSPECT TELEMETRY // RP2350-DSP ]</summary>
-                <pre class="telemetry-log">TARGET : Raspberry Pi Pico 2 W (RP2350) | Runtime: TFLite Micro (C++)
-MODEL  : Depthwise Separable CNN (DS-CNN) for Voice Assistant
-DSP    : Butterworth Low-Pass Filter -&gt; FFT -&gt; MFCC Feature Pipeline
-COMMS  : Custom UDP Streaming Stack (Raw Audio &amp; Quantized Predictions)</pre>
+              <details class="bench-drawer">
+                <summary>View Benchmarks &amp; Specs</summary>
+                <div class="bench-table-wrap">
+                  <table class="bench-table">
+                    <thead>
+                      <tr><th>Model Variant</th><th>Model Size</th><th>Test Accuracy</th><th>Median Latency</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>FP32 ONNX Reference</td><td>12.40 MB</td><td>97.74%</td><td>5.31 ms</td></tr>
+                      <tr><td><strong>Static INT8 ONNX (QDQ)</strong></td><td><strong>3.57 MB</strong></td><td><strong>96.74%</strong></td><td><strong>1.40 ms</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
               </details>
             </div>
           </article>
 
-          <article class="glass-card">
-            <div class="project-top">
-              <h3 class="project-title">Autonomous Line Follower Robot (FAST Competition)</h3>
-              <span class="metric-badge">FAST COMPETITION</span>
+          <!-- 3. Tri-Tiltrotor VTOL UAV for Long-Range Water Quality Monitoring -->
+          <article class="clean-card project-item" data-tags="uav-embedded space-ai">
+            <div class="card-top-row">
+              <h3 class="card-heading">Tri-Tiltrotor VTOL UAV for Long-Range Water Quality Monitoring</h3>
+              <span class="role-pill-private">PRIVATE // CAPSTONE</span>
             </div>
-            <div class="project-tech">ESP32 &bull; FreeRTOS &bull; Embedded C &bull; Custom PCB</div>
-            <ul class="exp-list">
-              <li>Designed and built an autonomous robot featuring a custom PCB and real-time sensor fusion firmware.</li>
+            <div class="stack-row">
+              <span class="stack-pill">STM32</span>
+              <span class="stack-pill">FreeRTOS</span>
+              <span class="stack-pill">C</span>
+              <span class="stack-pill">JSBSim 6-DOF</span>
+              <span class="stack-pill">TinyML</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Lead Embedded &amp; Edge AI Engineer:</strong> Architected a decoupled <code>FreeRTOS</code> flight controller and HAL managing hover-to-cruise rotor transitions (<code>0&deg;</code> to <code>90&deg;</code>), stall-protected conversion corridors, and rear lift-motor shutdown in cruise.</li>
+              <li>Coupled the native C flight core (<code>libvtol.so</code>) at <strong>250 Hz</strong> with a 6-DOF JSBSim physics model to validate autonomous transitions, landing, and onboard Edge AI water quality inference.</li>
             </ul>
             <div class="project-actions">
-              <details class="telemetry-drawer">
-                <summary>[ INSPECT TELEMETRY // ESP32-RTOS ]</summary>
-                <pre class="telemetry-log">MCU    : ESP32 | RTOS: FreeRTOS | Language: Embedded C
-HW     : Custom PCB &amp; Sensor Interface Integration
-CTRL   : Real-Time Sensor Fusion Firmware (FAST Competition, Feb 2026)</pre>
+              <details class="bench-drawer">
+                <summary>View Benchmarks &amp; Specs</summary>
+                <div class="bench-table-wrap">
+                  <table class="bench-table">
+                    <thead>
+                      <tr><th>Layer</th><th>Architecture</th><th>Operating Rate</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Attitude &amp; Transition</td><td>FreeRTOS PID + Butterworth gyro LPF + stall gating</td><td><strong>250 Hz</strong> (4 ms period)</td></tr>
+                      <tr><td>Actuators HAL</td><td>Clamped PWM scaling (1000&ndash;2000 &mu;s) &amp; fail-safe disarm</td><td>400 Hz ESC / 50&ndash;333 Hz Servo</td></tr>
+                      <tr><td>6-DOF SIL Bridge</td><td>Compiled C <code>libvtol.so</code> coupled to JSBSim via <code>ctypes</code></td><td>45 s full autonomous mission</td></tr>
+                    </tbody>
+                  </table>
+                </div>
               </details>
             </div>
           </article>
 
-          <article class="glass-card">
-            <div class="project-top">
-              <h3 class="project-title">Additional Engineering Work</h3>
-              <span class="metric-badge gold">2024 &ndash; 2026</span>
+          <!-- 4. RP2350 Bidirectional Zero-Trust Security Node -->
+          <article class="clean-card project-item" data-tags="kernel-sec uav-embedded">
+            <div class="card-top-row">
+              <h3 class="card-heading">RP2350 Bidirectional Zero-Trust Security Node</h3>
+              <span class="role-pill-white">HARDWARE SECURITY</span>
             </div>
-            <ul class="exp-list">
-              <li><strong>Automated food distributor</strong> with firmware integration (2024&ndash;2026).</li>
-              <li><strong>Full-stack database application</strong> using SQL and Python Tkinter (2024&ndash;2026).</li>
+            <div class="stack-row">
+              <span class="stack-pill">RP2350</span>
+              <span class="stack-pill">C</span>
+              <span class="stack-pill">HMAC-SHA256</span>
+              <span class="stack-pill">Hardware TRNG</span>
+              <span class="stack-pill">Python</span>
+            </div>
+            <ul class="clean-list">
+              <li>Implemented mutual authenticated telemetry and signed command execution on Raspberry Pi Pico 2 W using hardware TRNG nonces, monotonic anti-replay counters, and constant-time verification.</li>
+              <li>Accelerated <code>HMAC-SHA256</code> with the on-chip SHA-256 peripheral (<strong>~4.3x faster</strong> than pure software SHA-256) and built a live Python dashboard with tampering and replay attack simulation.</li>
             </ul>
+            <div class="project-actions">
+              <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="repo-pill-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub Profile &rarr;</span>
+              </a>
+              <details class="bench-drawer">
+                <summary>View Benchmarks &amp; Specs</summary>
+                <div class="bench-table-wrap">
+                  <table class="bench-table">
+                    <thead>
+                      <tr><th>Implementation</th><th>Avg Latency (Standard Frame)</th><th>Relative Speed</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Pure C Software SHA-256</td><td>~127.9 &mu;s</td><td>1.0x baseline</td></tr>
+                      <tr><td><strong>RP2350 Hardware SHA-256</strong></td><td><strong>~29.4 &mu;s</strong></td><td><strong>~4.3x faster</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 5. AI Tree Competition: Track B Edge CPU Pipeline -->
+          <article class="clean-card project-item" data-tags="space-ai">
+            <div class="card-top-row">
+              <h3 class="card-heading">AI Tree Competition: Track B Edge CPU Pipeline</h3>
+              <span class="role-pill-white">EDGE QUANTIZATION</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-pill">MobileNetV3</span>
+              <span class="stack-pill">ConvNeXt KD</span>
+              <span class="stack-pill">ONNX Static INT8</span>
+              <span class="stack-pill">Raspberry Pi 4</span>
+            </div>
+            <ul class="clean-list">
+              <li>Distilled a corruption-robust MobileNetV3-Large student from a ConvNeXt teacher and applied selective Static INT8 quantization (keeping Squeeze-and-Excitation gates in FP32).</li>
+              <li>Deployed the <strong>8.73 MB</strong> model on Raspberry Pi 4 (ARM64), achieving <strong>95.20% Macro F1</strong> across six field corruption conditions.</li>
+            </ul>
+            <div class="project-actions">
+              <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="repo-pill-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub Profile &rarr;</span>
+              </a>
+              <details class="bench-drawer">
+                <summary>View Benchmarks &amp; Specs</summary>
+                <div class="bench-table-wrap">
+                  <table class="bench-table">
+                    <thead>
+                      <tr><th>Hardware Target</th><th>Model Size</th><th>Key Metric</th><th>Latency</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><strong>Raspberry Pi 4 (ARM64)</strong></td><td><strong>8.73 MB</strong></td><td><strong>95.20%</strong> 6-Condition Macro F1</td><td>151.81 ms mean</td></tr>
+                      <tr><td>Ryzen 7 PRO 5850U (CPU)</td><td>8.73 MB</td><td>91.83% Stacked-Corruption F1</td><td>7.00 ms median</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 6. Edge AI Voice Chatbot (TinyML & Audio DSP) -->
+          <article class="clean-card project-item" data-tags="space-ai uav-embedded">
+            <div class="card-top-row">
+              <h3 class="card-heading">Edge AI Voice Chatbot (TinyML &amp; Audio DSP)</h3>
+              <span class="role-pill-white">TINYML DSP</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-pill">RP2350</span>
+              <span class="stack-pill">C++</span>
+              <span class="stack-pill">TFLite Micro</span>
+              <span class="stack-pill">UDP</span>
+            </div>
+            <ul class="clean-list">
+              <li>Built a low-latency on-device voice assistant on Raspberry Pi Pico 2 W running a quantized DS-CNN model in C++ with TensorFlow Lite Micro.</li>
+              <li>Implemented a real-time audio DSP pipeline (Butterworth low-pass filter, FFT, MFCC) and a custom UDP streaming stack for host communication.</li>
+            </ul>
+            <div class="project-actions">
+              <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="repo-pill-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub Profile &rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. Autonomous Line Follower Robot & MCU Systems -->
+          <article class="clean-card project-item" data-tags="uav-embedded">
+            <div class="card-top-row">
+              <h3 class="card-heading">Autonomous Line Follower Robot &amp; MCU Systems</h3>
+              <span class="role-pill-white">ROBOTICS &amp; MCU</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-pill">ESP32</span>
+              <span class="stack-pill">FreeRTOS</span>
+              <span class="stack-pill">Arduino EEPROM</span>
+              <span class="stack-pill">C++</span>
+            </div>
+            <ul class="clean-list">
+              <li>Designed a custom PCB and deterministic FreeRTOS sensor-fusion firmware for an autonomous line-following robot (FAST Competition).</li>
+              <li>Engineered a non-blocking MFRC522 RFID prepaid service controller with persistent EEPROM storage and a C++ PC hardware simulation suite.</li>
+            </ul>
+            <div class="project-actions">
+              <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer" class="repo-pill-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub Profile &rarr;</span>
+              </a>
+            </div>
           </article>
         </div>
       </section>
 
-      <!-- 04 SKILLS -->
-      <section id="skills" class="cv-section">
-        <div class="section-header">
-          <span class="section-index">04</span>
-          <h2 class="section-title">Technical Skills</h2>
-          <div class="section-line"></div>
-        </div>
+      <!-- =====================================================================
+           5. TECHNICAL SKILLS
+           ===================================================================== -->
+      <section id="skills">
+        <span class="section-pill">Technical Stack</span>
+        <h2 class="section-title">Skills &amp; Tools</h2>
+        <p class="section-lead">
+          Core languages, operating systems, quantized neural runtimes, and hardware engineering tools.
+        </p>
 
-        <div class="stack-gap">
-          <div class="glass-card">
-            <h3 class="skill-axis-title">Languages</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">C</span>
-              <span class="skill-tag">C++</span>
-              <span class="skill-tag">Embedded C</span>
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">ARM Assembly</span>
-              <span class="skill-tag">x86 Assembly</span>
-              <span class="skill-tag">MATLAB</span>
+        <div class="skills-two-col">
+          <div class="clean-card">
+            <h3 class="skill-cat-title">Languages</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">C</span>
+              <span class="skill-chip">C++</span>
+              <span class="skill-chip">Embedded C</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">SQL</span>
+              <span class="skill-chip">ARM Assembly</span>
+              <span class="skill-chip">x86 Assembly</span>
+              <span class="skill-chip">MATLAB</span>
             </div>
           </div>
 
-          <div class="glass-card">
-            <h3 class="skill-axis-title">Embedded Systems &amp; OS</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Embedded Linux (Kernel Drivers, Cross-Compilation)</span>
-              <span class="skill-tag">ARM64</span>
-              <span class="skill-tag">QEMU</span>
-              <span class="skill-tag">FreeRTOS</span>
-              <span class="skill-tag">BusyBox</span>
-              <span class="skill-tag">Dropbear</span>
-              <span class="skill-tag">STM32</span>
-              <span class="skill-tag">ESP32</span>
-              <span class="skill-tag">Raspberry Pi (RP2350)</span>
+          <div class="clean-card">
+            <h3 class="skill-cat-title">Embedded Systems &amp; OS</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Embedded Linux (Kernel Drivers)</span>
+              <span class="skill-chip">ARM64</span>
+              <span class="skill-chip">QEMU</span>
+              <span class="skill-chip">FreeRTOS</span>
+              <span class="skill-chip">BusyBox &amp; Dropbear</span>
+              <span class="skill-chip">STM32</span>
+              <span class="skill-chip">ESP32</span>
+              <span class="skill-chip">Raspberry Pi (RP2350)</span>
             </div>
           </div>
 
-          <div class="glass-card">
-            <h3 class="skill-axis-title">Edge AI &amp; Signal Processing</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">ONNX Runtime</span>
-              <span class="skill-tag">TinyML</span>
-              <span class="skill-tag">TensorFlow Lite Micro</span>
-              <span class="skill-tag">PyTorch</span>
-              <span class="skill-tag">Audio DSP (FFT, MFCC)</span>
-              <span class="skill-tag">Remote Sensing</span>
-              <span class="skill-tag">SWaP-C Optimization</span>
+          <div class="clean-card">
+            <h3 class="skill-cat-title">Edge AI &amp; Signal Processing</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">ONNX Runtime</span>
+              <span class="skill-chip">Static INT8 Quantization</span>
+              <span class="skill-chip">TinyML / TFLite Micro</span>
+              <span class="skill-chip">PyTorch</span>
+              <span class="skill-chip">Audio DSP (FFT, MFCC)</span>
+              <span class="skill-chip">Remote Sensing</span>
+              <span class="skill-chip">SWaP-C Optimization</span>
             </div>
           </div>
 
-          <div class="glass-card">
-            <h3 class="skill-axis-title">Hardware &amp; Tools</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">PCB Design (Altium Designer, EasyEDA)</span>
-              <span class="skill-tag">GDB</span>
-              <span class="skill-tag">Git / GitHub</span>
+          <div class="clean-card">
+            <h3 class="skill-cat-title">Hardware &amp; Tools</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">PCB Design (Altium, EasyEDA)</span>
+              <span class="skill-chip">JSBSim 6-DOF SIL</span>
+              <span class="skill-chip">GDB</span>
+              <span class="skill-chip">Git / GitHub</span>
             </div>
           </div>
         </div>
       </section>
 
-    </main>
-  </div>
+      <!-- =====================================================================
+           6. CONTACT
+           ===================================================================== -->
+      <section id="contact">
+        <div class="contact-panel">
+          <span class="section-pill">Contact</span>
+          <h2>Get In Touch</h2>
+          <p>
+            Open to research collaborations, Embedded Linux &amp; Edge AI engineering roles, and aerospace systems discussions.
+          </p>
+
+          <div class="contact-buttons">
+            <a href="mailto:hanrikherroubi@gmail.com" class="btn-white">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Send Email</span>
+            </a>
+            <button type="button" id="footer-copy-btn" class="btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Email</span>
+            </button>
+            <a href="./Rami_Kherroubi_CV.pdf" download="Rami_Kherroubi_CV.pdf" class="btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download CV (PDF)</span>
+            </a>
+          </div>
+
+          <div class="contact-links-row">
+            <span>hanrikherroubi@gmail.com</span>
+            <span>&bull;</span>
+            <a href="tel:+213552134925">+213 552 13 49 25</a>
+            <span>&bull;</span>
+            <a href="https://github.com/KHERROUBI-rami" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span>&bull;</span>
+            <a href="https://linkedin.com/in/rami-kherroubi-6a76a23b6" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-bar">
+        <span>&copy; 2026 Rami Kherroubi &mdash; Embedded Systems &amp; Edge AI Engineer</span>
+        <span>NHSAST &bull; Algiers, Algeria</span>
+      </footer>
+    </div>
+  </main>
 
   <div id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
 
-  <!-- Zero-Dependency 2D Canvas Serial Experiments Lain / Wired ASCII Engine -->
   <script>
     (function () {
       const EMAIL = 'hanrikherroubi@gmail.com';
       const toastEl = document.getElementById('toast');
-      const scrollProgressBar = document.getElementById('scroll-progress-bar');
-      const navLinks = document.querySelectorAll('.nav-links a, .side-dot-link');
-      const telemetryMode = document.getElementById('telemetry-mode');
-      const telemetryPct = document.getElementById('telemetry-pct');
-      const stripModeLabel = document.getElementById('strip-mode-label');
-      const desktopStageLabel = document.getElementById('desktop-stage-label');
-
-      const desktopStage = document.getElementById('desktop-ascii-stage');
-      const desktopCanvas = document.getElementById('desktop-ascii-canvas');
-      const desktopCtx = desktopCanvas.getContext('2d');
-
-      const mobileBootDeck = document.getElementById('mobile-boot-deck');
-      const mobileBootCanvas = document.getElementById('mobile-boot-canvas');
-      const mobileBootCtx = mobileBootCanvas.getContext('2d');
-
-      const mobileStripCanvas = document.getElementById('mobile-strip-canvas');
-      const mobileStripCtx = mobileStripCanvas.getContext('2d');
-
-      const desktopSkipBtn = document.getElementById('desktop-skip-btn');
-      const mobileSkipBtn = document.getElementById('mobile-skip-btn');
-      const replayBtn = document.getElementById('replay-seq-btn');
+      const progressEl = document.getElementById('scroll-progress-bar');
+      const railLinks = document.querySelectorAll('.rail-link');
 
       let toastTimer = null;
       function showToast(msg) {
@@ -1427,349 +1865,50 @@ CTRL   : Real-Time Sensor Fusion Firmware (FAST Competition, Feb 2026)</pre>
         document.body.removeChild(ta);
       }
 
-      const copyBtn = document.getElementById('copy-email-btn');
-      const topCopyBtn = document.getElementById('top-copy-email-btn');
-      if (copyBtn) copyBtn.addEventListener('click', copyEmail);
-      if (topCopyBtn) topCopyBtn.addEventListener('click', copyEmail);
+      ['hero-copy-btn', 'profile-copy-btn', 'footer-copy-btn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', copyEmail);
+      });
 
-      // Native passive scroll tracking
-      let scrollPct = 0;
-      let smoothScroll = 0;
-      let scrollVelocity = 0;
-      let lastScrollY = window.scrollY;
-      let activeSection = 'about';
-
-      function updateScroll() {
-        const currentY = window.scrollY;
-        scrollVelocity = Math.min(3.5, Math.abs(currentY - lastScrollY) * 0.04);
-        lastScrollY = currentY;
-
+      function updateProgress() {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        scrollPct = Math.min(1, Math.max(0, currentY / maxScroll));
-        if (scrollProgressBar) {
-          scrollProgressBar.style.transform = 'scaleX(' + scrollPct.toFixed(4) + ')';
-        }
-        if (telemetryPct) {
-          telemetryPct.textContent = Math.round(scrollPct * 100) + '%';
-        }
-        // Collapse mobile boot overlay immediately if user starts scrolling down
-        if (!introComplete && currentY > 60 && window.innerWidth <= 1024) {
-          finishIntro();
+        const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        if (progressEl) {
+          progressEl.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
         }
       }
-      window.addEventListener('scroll', updateScroll, { passive: true });
-      updateScroll();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
 
-      const sections = ['about', 'experience', 'projects', 'skills'];
+      const sectionIds = ['hero', 'about', 'experience', 'projects', 'skills', 'contact'];
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              activeSection = entry.target.id;
-              navLinks.forEach((link) => link.classList.toggle('active', link.dataset.section === activeSection));
+              const id = entry.target.id;
+              railLinks.forEach((link) => link.classList.toggle('active', link.dataset.section === id));
             }
           });
-        }, { rootMargin: '-22% 0px -45% 0px' });
-        sections.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) observer.observe(el);
+        }, { rootMargin: '-25% 0px -55% 0px' });
+
+        sectionIds.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec) observer.observe(sec);
         });
       }
 
-      // Pointer / Touch Interaction State
-      const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, pulse: 0 };
-      window.addEventListener('mousemove', (e) => {
-        pointer.targetX = (e.clientX / window.innerWidth) * 2 - 1;
-        pointer.targetY = (e.clientY / window.innerHeight) * 2 - 1;
-      }, { passive: true });
-
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches.length === 1) {
-          pointer.targetX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
-          pointer.targetY = (e.touches[0].clientY / window.innerHeight) * 2 - 1;
-        }
-      }, { passive: true });
-
-      window.addEventListener('click', (e) => {
-        if (e.target.closest('a, button, summary, details')) return;
-        pointer.pulse = 1.0;
-      }, { passive: true });
-
-      // =========================================================================
-      // SERIAL EXPERIMENTS LAIN / THE WIRED — 2D RETINA ASCII ENGINE
-      // =========================================================================
-      const RAMP = ' .:-=+*#%@';
-      const HEX_GLYPHS = ['0', '1', '6', 'B', 'F', 'A', '7', 'E'];
-      const BOOT_DURATION = 2.4;
-      const isReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      let bootElapsed = isReducedMotion ? BOOT_DURATION : 0;
-      let introComplete = isReducedMotion;
-
-      function finishIntro() {
-        if (introComplete) return;
-        introComplete = true;
-        bootElapsed = BOOT_DURATION;
-        if (desktopSkipBtn) desktopSkipBtn.classList.add('hidden-skip');
-        if (mobileSkipBtn) mobileSkipBtn.classList.add('hidden-skip');
-        if (mobileBootDeck) mobileBootDeck.classList.add('boot-collapsed');
-      }
-
-      function replayIntro() {
-        if (isReducedMotion) return;
-        introComplete = false;
-        bootElapsed = 0;
-        pointer.pulse = 1.0;
-        if (desktopSkipBtn) desktopSkipBtn.classList.remove('hidden-skip');
-        if (mobileSkipBtn) mobileSkipBtn.classList.remove('hidden-skip');
-        if (mobileBootDeck) mobileBootDeck.classList.remove('boot-collapsed');
-      }
-
-      if (desktopSkipBtn) desktopSkipBtn.addEventListener('click', finishIntro);
-      if (mobileSkipBtn) mobileSkipBtn.addEventListener('click', finishIntro);
-      if (replayBtn) replayBtn.addEventListener('click', replayIntro);
-
-      // Retina Canvas Resizer
-      function fitCanvas(canvas, ctx) {
-        if (!canvas || !ctx) return { w: 0, h: 0 };
-        const rect = canvas.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return { w: 0, h: 0 };
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const targetW = Math.floor(rect.width * dpr);
-        const targetH = Math.floor(rect.height * dpr);
-        if (canvas.width !== targetW || canvas.height !== targetH) {
-          canvas.width = targetW;
-          canvas.height = targetH;
-        }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { w: rect.width, h: rect.height };
-      }
-
-      // 4 Scroll-Driven Lain Scenes
-      function evalSceneSample(nx, ny, t, mode, px, py, pulse, vel) {
-        const distPointer = Math.hypot(nx - px * 0.65, ny - py * 0.65);
-        const ripple = Math.exp(-distPointer * 3.8) * (0.35 + pulse * 0.85);
-
-        if (mode === 'boot') {
-          const phase = t / BOOT_DURATION;
-          if (phase < 0.42) {
-            // Scene A: Lain Utility Poles & High-Voltage Catenary Powerlines
-            const poleL = Math.exp(-Math.pow((nx + 0.56) * 26, 2)) * (ny > -0.7 ? 1 : 0);
-            const poleR = Math.exp(-Math.pow((nx - 0.56) * 26, 2)) * (ny > -0.7 ? 1 : 0);
-            const cross = (Math.abs(ny + 0.42) < 0.045 || Math.abs(ny + 0.6) < 0.045) && Math.abs(nx) < 0.72 ? 0.85 : 0;
-            const sag = Math.cos(nx * 1.45) * 0.16;
-            const w1 = Math.exp(-Math.pow((ny + 0.42 - sag) * 28, 2));
-            const w2 = Math.exp(-Math.pow((ny + 0.60 - sag * 1.2) * 28, 2));
-            const w3 = Math.exp(-Math.pow((ny + 0.22 - sag * 0.8) * 32, 2));
-            const packetX = ((t * 2.6) % 2.4) - 1.2;
-            const packet = Math.exp(-Math.pow((nx - packetX) * 7.5, 2)) * (w1 + w2 + w3);
-            const val = Math.max(poleL, poleR, cross, w1 * 0.72, w2 * 0.72, w3 * 0.55) + packet * 0.95;
-            return { val, gold: packet > 0.3, red: false };
-          } else if (phase < 0.76) {
-            // Scene B: NAVI CRT Terminal & Protocol 7 Signal Wave
-            const inBox = Math.abs(nx) < 0.62 && Math.abs(ny) < 0.62;
-            const frame = inBox && (Math.abs(nx) > 0.56 || Math.abs(ny) > 0.54) ? 0.9 : 0;
-            const inScreen = Math.abs(nx) < 0.50 && Math.abs(ny) < 0.46;
-            const carrier = inScreen
-              ? Math.exp(-Math.pow((ny - Math.sin(nx * 10.0 + t * 11.0) * 0.22 * Math.cos(nx * 2.2)) * 22, 2))
-              : 0;
-            const crossHair = (Math.abs(nx) < 0.025 || Math.abs(ny) < 0.035) && inScreen ? 0.45 : 0;
-            const val = Math.max(frame, carrier, crossHair);
-            return { val, gold: carrier > 0.55, red: crossHair > 0.3 && Math.sin(t * 24) > 0.4 };
-          } else {
-            // Scene C: Protocol 7 Interference Rings Coalescence
-            const r = Math.hypot(nx * 1.35, ny);
-            const ring1 = Math.exp(-Math.pow((r - 0.52) * 18, 2));
-            const ring2 = Math.exp(-Math.pow((r - 0.86) * 18, 2));
-            const scan = Math.exp(-Math.pow((ny - Math.sin(t * 8.0) * 0.8) * 18, 2)) * 0.6;
-            const val = Math.max(ring1, ring2 * 0.85, scan);
-            return { val, gold: ring1 > 0.55, red: false };
-          }
-        }
-
-        if (mode === 'about') {
-          // 01 ABOUT: The Wired Perspective Powerlines & Hum
-          const p1 = Math.exp(-Math.pow((nx + 0.58) * 24, 2)) * (ny > -0.78 ? 1 : 0);
-          const p2 = Math.exp(-Math.pow((nx - 0.58) * 24, 2)) * (ny > -0.78 ? 1 : 0);
-          const p3 = Math.exp(-Math.pow((nx + 0.14) * 38, 2)) * (ny > -0.45 && ny < 0.55 ? 0.55 : 0);
-          const arm = ((Math.abs(ny + 0.48) < 0.038 || Math.abs(ny + 0.66) < 0.038) && Math.abs(nx) < 0.74) ? 0.78 : 0;
-          const sway = Math.sin(t * 1.4 + nx * 2.0) * 0.025;
-          const sag = Math.cos(nx * 1.4) * 0.17 + sway;
-          const line1 = Math.exp(-Math.pow((ny + 0.48 - sag) * 26, 2));
-          const line2 = Math.exp(-Math.pow((ny + 0.66 - sag * 1.2) * 26, 2));
-          const line3 = Math.exp(-Math.pow((ny + 0.26 - sag * 0.85) * 30, 2));
-          const pkt1 = Math.exp(-Math.pow((nx - (((t * 0.85) % 2.4) - 1.2)) * 8.5, 2)) * (line1 + line2);
-          const pkt2 = Math.exp(-Math.pow((nx - (1.2 - ((t * 0.62 + 0.9) % 2.4))) * 8.5, 2)) * line3;
-          const hum = Math.sin(ny * 26.0 - t * 3.0) * 0.06;
-          const val = Math.max(p1, p2, p3, arm, line1 * 0.68, line2 * 0.68, line3 * 0.5) + pkt1 * 0.95 + pkt2 * 0.85 + ripple + hum;
-          return { val, gold: (pkt1 + pkt2) > 0.35 || ripple > 0.45, red: false };
-        }
-
-        if (mode === 'experience') {
-          // 02 EXPERIENCE: ASAL Orbital Remote-Sensing Topographic Contour Scan
-          const elevation =
-            Math.sin(nx * 3.4 + t * 0.35) * Math.cos(ny * 3.2 - t * 0.25) +
-            0.5 * Math.sin((nx + ny) * 5.2 + t * 0.45);
-          const contour = Math.exp(-Math.pow(Math.sin(elevation * 6.5) * 3.8, 2));
-          const nadirX = Math.sin(t * 0.75) * 0.72;
-          const swathBeam = Math.exp(-Math.pow((nx - nadirX) * 14, 2));
-          const crossTick = (Math.abs(nx - nadirX) < 0.06 && Math.abs(((ny * 8 + t * 2) % 1) - 0.5) < 0.08) ? 0.85 : 0;
-          const val = contour * 0.78 + swathBeam * 0.55 + crossTick + ripple;
-          return { val, gold: swathBeam > 0.35 || crossTick > 0.4, red: false };
-        }
-
-        if (mode === 'projects') {
-          // 03 PROJECTS: /dev/tile 6-Band Matrix & Audio DSP FFT Spectrum
-          const band = Math.floor((nx + 1.0) * 10);
-          const freqEnergy =
-            0.35 +
-            0.38 * Math.abs(Math.sin(band * 1.3 + t * (3.6 + vel * 2.5))) +
-            0.22 * Math.cos(band * 2.7 - t * 5.2);
-          const barMask = (1.0 - (ny + 1.0) * 0.5) < freqEnergy ? 0.78 : 0.14;
-          const peakCap = Math.abs((1.0 - (ny + 1.0) * 0.5) - freqEnergy) < 0.045 ? 1.0 : 0;
-          const gridSlot = (Math.abs(((nx * 6) % 1)) < 0.12 || Math.abs(((ny * 5) % 1)) < 0.14) ? 0.18 : 0;
-          const val = Math.max(barMask - gridSlot, peakCap) + ripple;
-          return { val, gold: peakCap > 0.5 || ripple > 0.4, red: false, hex: true };
-        }
-
-        // 04 SKILLS: NAVI Cybernetic Node Topology
-        let minD = 9.0;
-        let secondD = 9.0;
-        for (let i = 0; i < 6; i++) {
-          const ang = (i / 6) * Math.PI * 2 + t * 0.38;
-          const nodeX = Math.cos(ang) * 0.56 + Math.sin(t * 0.7 + i) * 0.12;
-          const nodeY = Math.sin(ang) * 0.54 + Math.cos(t * 0.6 + i) * 0.12;
-          const d = Math.hypot(nx - nodeX, ny - nodeY);
-          if (d < minD) { secondD = minD; minD = d; }
-          else if (d < secondD) { secondD = d; }
-        }
-        const nodeCore = Math.exp(-minD * 14.0);
-        const edgeBridge = Math.exp(-Math.abs(minD - secondD) * 26.0) * (minD < 0.68 ? 0.72 : 0);
-        const val = nodeCore * 1.1 + edgeBridge + ripple;
-        return { val, gold: nodeCore > 0.52, red: false };
-      }
-
-      function renderAsciiViewport(canvas, ctx, t, mode, compact) {
-        const { w, h } = fitCanvas(canvas, ctx);
-        if (w <= 0 || h <= 0) return;
-
-        ctx.clearRect(0, 0, w, h);
-
-        const cellW = compact ? 9 : 11;
-        const cellH = compact ? 13 : 16;
-        const cols = Math.max(12, Math.floor(w / cellW));
-        const rows = Math.max(5, Math.floor(h / cellH));
-        const offsetX = (w - cols * cellW) * 0.5;
-        const offsetY = (h - rows * cellH) * 0.5;
-
-        ctx.font = `600 ${compact ? 11 : 13}px "JetBrains Mono", monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        for (let r = 0; r < rows; r++) {
-          const ny = (r / Math.max(1, rows - 1)) * 2 - 1;
-          for (let c = 0; c < cols; c++) {
-            const nx = (c / Math.max(1, cols - 1)) * 2 - 1;
-            const sample = evalSceneSample(nx, ny, t, mode, pointer.x, pointer.y, pointer.pulse, scrollVelocity);
-            if (sample.val <= 0.16) continue;
-
-            const clamped = Math.min(1, sample.val);
-            let ch;
-            if (sample.hex && clamped > 0.62 && ((r + c) % 3 === 0)) {
-              ch = HEX_GLYPHS[(r * 7 + c * 3 + Math.floor(t * 6)) % HEX_GLYPHS.length];
-            } else {
-              const idx = Math.min(RAMP.length - 1, Math.floor(clamped * (RAMP.length - 1)));
-              ch = RAMP[idx];
-            }
-            if (ch === ' ') continue;
-
-            if (sample.red) {
-              ctx.fillStyle = `rgba(244, 63, 94, ${(clamped * 0.85).toFixed(2)})`;
-            } else if (sample.gold) {
-              ctx.fillStyle = `rgba(251, 191, 36, ${(clamped * 0.88).toFixed(2)})`;
-            } else {
-              ctx.fillStyle = `rgba(56, 189, 248, ${(clamped * 0.78).toFixed(2)})`;
-            }
-
-            ctx.fillText(ch, offsetX + (c + 0.5) * cellW, offsetY + (r + 0.5) * cellH);
-          }
-        }
-      }
-
-      // Main 60fps Animation Loop
-      let lastTime = performance.now();
-      let elapsed = 0;
-      let rafId = null;
-
-      const MODE_LABELS = {
-        about: 'POWERLINES',
-        experience: 'ASAL RADAR SCAN',
-        projects: '/dev/tile FFT',
-        skills: 'NAVI TOPOLOGY'
-      };
-
-      function tick(now) {
-        if (document.hidden) {
-          rafId = null;
-          return;
-        }
-        rafId = requestAnimationFrame(tick);
-
-        const dt = Math.min((now - lastTime) * 0.001, 0.05);
-        lastTime = now;
-        elapsed += dt;
-
-        const damp = 1 - Math.exp(-8 * dt);
-        pointer.x += (pointer.targetX - pointer.x) * damp;
-        pointer.y += (pointer.targetY - pointer.y) * damp;
-        pointer.pulse = Math.max(0, pointer.pulse - dt * 1.8);
-        scrollVelocity = Math.max(0, scrollVelocity - dt * 3.2);
-        smoothScroll += (scrollPct - smoothScroll) * damp;
-
-        if (!introComplete) {
-          bootElapsed += dt;
-          if (bootElapsed >= BOOT_DURATION) {
-            finishIntro();
-          }
-        }
-
-        const currentMode = introComplete ? activeSection : 'boot';
-        const labelText = introComplete ? (MODE_LABELS[activeSection] || 'POWERLINES') : 'NAVI BOOT';
-
-        if (telemetryMode && telemetryMode.textContent !== labelText) {
-          telemetryMode.textContent = labelText;
-        }
-        if (stripModeLabel && stripModeLabel.textContent !== labelText) {
-          stripModeLabel.textContent = labelText;
-        }
-        if (desktopStageLabel) {
-          const targetDeskLabel = introComplete
-            ? `LAYER-07 // THE WIRED — ${labelText}`
-            : 'LAYER-07 // PROTOCOL 7 — NAVI HANDSHAKE';
-          if (desktopStageLabel.textContent !== targetDeskLabel) {
-            desktopStageLabel.textContent = targetDeskLabel;
-          }
-        }
-
-        const isDesktop = window.innerWidth > 1024;
-        if (isDesktop) {
-          renderAsciiViewport(desktopCanvas, desktopCtx, introComplete ? elapsed : bootElapsed, currentMode, false);
-        } else {
-          if (!introComplete) {
-            renderAsciiViewport(mobileBootCanvas, mobileBootCtx, bootElapsed, 'boot', true);
-          }
-          renderAsciiViewport(mobileStripCanvas, mobileStripCtx, elapsed, activeSection, true);
-        }
-      }
-
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && !rafId) {
-          lastTime = performance.now();
-          rafId = requestAnimationFrame(tick);
-        }
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectItems = document.querySelectorAll('.project-item');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          projectItems.forEach((item) => {
+            const tags = (item.dataset.tags || '').split(' ');
+            item.hidden = !(filter === 'all' || tags.includes(filter));
+          });
+        });
       });
-
-      rafId = requestAnimationFrame(tick);
     })();
   </script>
 </body>
