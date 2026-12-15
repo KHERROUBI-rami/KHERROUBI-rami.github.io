@@ -29,10 +29,10 @@
   <style>
     :root {
       --bg-void: #030407;
-      --glass-bg: rgba(7, 11, 20, 0.78);
-      --glass-bg-hover: rgba(10, 16, 30, 0.88);
-      --glass-border: rgba(148, 163, 184, 0.22);
-      --glass-border-strong: rgba(56, 189, 248, 0.5);
+      --glass-bg: rgba(10, 16, 30, 0.90);
+      --glass-bg-hover: rgba(14, 22, 40, 0.95);
+      --glass-border: rgba(56, 189, 248, 0.25);
+      --glass-border-strong: rgba(56, 189, 248, 0.58);
       --cyan: #38bdf8;
       --cyan-bright: #7dd3fc;
       --gold: #fbbf24;
@@ -136,17 +136,35 @@
       pointer-events: none;
     }
 
-    /* Main UI Wrapper (revealed cleanly after Act 5) */
+    /* Lightweight CSS/SVG Orbital Backdrop (Active on Mobile < 768px & Reduced Motion) */
+    #mobile-orbital-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 20% 78%, rgba(251, 191, 36, 0.08) 0%, transparent 44%),
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        var(--bg-void);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+    }
+
+    #mobile-orbital-bg svg {
+      position: absolute;
+      right: -18%;
+      top: 8%;
+      width: 340px;
+      height: 340px;
+      opacity: 0.32;
+    }
+
+    /* Main UI Wrapper (Immediately visible at t = 0s for instant recruiter access) */
     #portfolio-ui {
       position: relative;
       z-index: 10;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-    }
-
-    #portfolio-ui.visible {
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
@@ -188,6 +206,25 @@
       border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .hud-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.24rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .hud-status-pill strong {
+      color: var(--cyan);
+      font-weight: 600;
     }
 
     .nav-links {
@@ -386,21 +423,21 @@
       background: linear-gradient(90deg, rgba(148, 163, 184, 0.35), transparent);
     }
 
-    /* Executive Aerospace Glassmorphism Cards */
+    /* Executive Aerospace High-Contrast Cards (Compositor-Friendly) */
     .glass-card {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       border-radius: 10px;
       padding: 1.65rem 1.8rem;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      transition: border-color 0.25s ease, background 0.25s ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
     }
 
     .glass-card:hover {
       border-color: var(--glass-border-strong);
-      background: var(--glass-bg-hover);
+      transform: translateY(-2px);
     }
 
     .stack-gap {
@@ -675,6 +712,39 @@
       }
     }
 
+    @media (max-width: 900px) {
+      .hud-status-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+      #webgl-canvas,
+      #ascii-intro-canvas,
+      #skip-intro-btn {
+        display: none !important;
+      }
+      #mobile-orbital-bg {
+        display: block;
+      }
+      .top-nav,
+      .glass-card,
+      .morph-telemetry {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .glass-card {
+        background: rgba(10, 16, 30, 0.96);
+      }
+      .top-nav {
+        background: rgba(4, 7, 15, 0.96);
+      }
+      .cv-section {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
     @media (max-width: 680px) {
       .top-nav {
         padding: 0 1rem;
@@ -703,6 +773,16 @@
 </head>
 <body>
 
+  <!-- Lightweight CSS/SVG Orbital Backdrop (Mobile < 768px & Reduced Motion) -->
+  <div id="mobile-orbital-bg" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="88" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="4 4" />
+      <circle cx="100" cy="100" r="62" stroke="#fbbf24" stroke-width="0.6" stroke-opacity="0.7" />
+      <ellipse cx="100" cy="100" rx="94" ry="34" transform="rotate(-24 100 100)" stroke="#38bdf8" stroke-width="0.7" />
+      <circle cx="100" cy="100" r="10" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="0.8" />
+    </svg>
+  </div>
+
   <!-- Fullscreen Three.js Canvas -->
   <canvas id="webgl-canvas"></canvas>
 
@@ -721,6 +801,11 @@
         <div class="nav-brand-dot"></div>
         <span>RAMI KHERROUBI</span>
       </a>
+      <div class="hud-status-pill" aria-hidden="true">
+        <span>SYS: ARM64-LINUX &bull; EDGE-AI</span>
+        <span>//</span>
+        <strong id="hud-active-sec">01 ABOUT</strong>
+      </div>
       <ul class="nav-links">
         <li><a href="#about" data-section="about" class="active"><span class="nav-num">01</span>ABOUT</a></li>
         <li><a href="#experience" data-section="experience"><span class="nav-num">02</span>EXPERIENCE</a></li>
@@ -1015,8 +1100,9 @@
       asciiCtx.textAlign = 'center';
       asciiCtx.textBaseline = 'middle';
 
-      // Fade out smoothly across Act 5 coalescence (5.6s -> 7.2s)
-      const globalAlpha = t > 5.6 ? Math.max(0, 1 - (t - 5.6) / 1.6) : 1.0;
+      const tScaled = t * (7.2 / INTRO_DURATION);
+      // Fade out smoothly across Act 5 coalescence
+      const globalAlpha = tScaled > 5.6 ? Math.max(0, 1 - (tScaled - 5.6) / 1.6) : 1.0;
       if (globalAlpha <= 0.01) return;
 
       for (let row = 0; row < ASCII_ROWS; row++) {
@@ -1026,7 +1112,7 @@
           let intensity = 0;
           let isGold = false;
 
-          if (t < 2.4) {
+          if (tScaled < 2.4) {
             // SCENE 1: The Wired Utility Poles & Catenary Powerlines
             const poleL = Math.exp(-Math.pow((nx + 0.52) * 26, 2)) * (ny > -0.65 ? 1 : 0);
             const poleR = Math.exp(-Math.pow((nx - 0.52) * 26, 2)) * (ny > -0.65 ? 1 : 0);
@@ -1037,7 +1123,7 @@
             const pulse = Math.exp(-Math.pow((nx - ((elapsed * 1.4) % 2.4 - 1.2)) * 8, 2)) * (wire1 + wire2);
             intensity = Math.max(poleL, poleR, crossBar, wire1 * 0.7, wire2 * 0.7) + pulse * 0.8;
             if (pulse > 0.35) isGold = true;
-          } else if (t < 4.8) {
+          } else if (tScaled < 4.8) {
             // SCENE 2: NAVI CRT Terminal & Live Signal Wave
             const boxX = Math.abs(nx) < 0.48 && Math.abs(ny) < 0.52;
             const border = boxX && (Math.abs(nx) > 0.43 || Math.abs(ny) > 0.45) ? 0.85 : 0;
@@ -1553,9 +1639,11 @@
     const lensHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.52, 0.28, 20), strutMat);
     lensHousing.rotation.x = Math.PI / 2; lensHousing.position.set(0, 0.1, 0.92); cubeSatGroup.add(lensHousing);
 
+    const lensHighMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.05, roughness: 0.05, transmission: 0.88, ior: 1.52, thickness: 0.4, clearcoat: 1.0 });
+    const lensEcoMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.35, roughness: 0.14, transparent: true, opacity: 0.82 });
     const opticalLens = new THREE.Mesh(
       new THREE.SphereGeometry(0.38, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.5),
-      new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.05, roughness: 0.05, transmission: 0.88, ior: 1.52, thickness: 0.4, clearcoat: 1.0 })
+      lensHighMat
     );
     opticalLens.rotation.x = Math.PI / 2; opticalLens.position.set(0, 0.1, 0.95); cubeSatGroup.add(opticalLens);
     const lensCore = new THREE.Mesh(new THREE.CircleGeometry(0.26, 20), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
@@ -1588,9 +1676,11 @@
     const solarWingR = createDualHingedWing(1);
 
     // =========================================================================
-    // 7. PURE CINEMATIC TIMELINE (7.2s) & OFFICIAL UI HANDOFF
+    // 7. FAST CINEMATIC TIMELINE (2.8s), AUTO-FPS WATCHDOG & MOBILE LITE MODE
     // =========================================================================
-    const INTRO_DURATION = 7.2;
+    const INTRO_DURATION = 2.8;
+    const isReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isLightweightMode = () => window.innerWidth < 768 || isReducedMotion;
     let introElapsed = 0;
     let introComplete = false;
     let lastActIndex = 0;
@@ -1601,14 +1691,28 @@
     const telemetryMode = document.getElementById('telemetry-mode');
     const telemetryPct = document.getElementById('telemetry-pct');
     const ecoToggleBtn = document.getElementById('eco-toggle-btn');
+    const hudActiveSec = document.getElementById('hud-active-sec');
 
     function triggerGlitch(amount = 0.75) { glitchImpulse = Math.max(glitchImpulse, amount); }
+
+    function setEcoMode(enable, silent = false, labelOverride = null) {
+      ecoMode = enable;
+      const targetDpr = ecoMode ? 1.0 : highDpr;
+      renderer.setPixelRatio(targetDpr);
+      particleUniforms.uPixelRatio.value = targetDpr;
+      bloomPass.enabled = !ecoMode;
+      opticalLens.material = ecoMode ? lensEcoMat : lensHighMat;
+      ecoToggleBtn.textContent = labelOverride || (ecoMode ? 'GPU: ECO' : 'GPU: HIGH');
+      if (!silent) {
+        showToast(ecoMode ? 'Eco GPU Mode Enabled' : 'High Visual Mode Enabled');
+      }
+    }
 
     function finishIntro() {
       if (introComplete) return;
       introComplete = true;
       introElapsed = INTRO_DURATION;
-      triggerGlitch(0.8);
+      triggerGlitch(0.65);
       skipBtn.classList.add('hidden-skip');
       asciiCanvas.classList.add('fade-out');
       portfolioUI.classList.add('visible');
@@ -1625,13 +1729,8 @@
     skipBtn.addEventListener('click', finishIntro);
 
     ecoToggleBtn.addEventListener('click', () => {
-      ecoMode = !ecoMode;
-      const targetDpr = ecoMode ? 1.0 : highDpr;
-      renderer.setPixelRatio(targetDpr);
-      particleUniforms.uPixelRatio.value = targetDpr;
-      bloomPass.enabled = !ecoMode;
-      ecoToggleBtn.textContent = ecoMode ? 'GPU: ECO' : 'GPU: HIGH';
-      showToast(ecoMode ? 'Eco GPU Mode Enabled' : 'High Visual Mode Enabled');
+      if (isLightweightMode()) return;
+      setEcoMode(!ecoMode, false);
     });
 
     function handleSkipOnScroll() { if (!introComplete) finishIntro(); }
@@ -1661,6 +1760,8 @@
         if (entry.isIntersecting) {
           entry.target.classList.add('in-view');
           const id = entry.target.id;
+          const idxMap = { about: '01 ABOUT', experience: '02 EXPERIENCE', projects: '03 PROJECTS', skills: '04 SKILLS' };
+          if (hudActiveSec && idxMap[id]) hudActiveSec.textContent = idxMap[id];
           navLinks.forEach((link) => link.classList.toggle('active', link.dataset.section === id));
         }
       });
@@ -1696,17 +1797,46 @@
     });
 
     // =========================================================================
-    // 8. 60 FPS ANIMATION LOOP
+    // 8. 60 FPS ANIMATION LOOP, VISIBILITY PAUSE & AUTO-FPS GUARD
     // =========================================================================
     const clock = new THREE.Clock();
     const dummy = new THREE.Object3D();
     const tmpVec = new THREE.Vector3();
+    let rafId = null;
+    let fpsFrameCount = 0;
+    let fpsAccumTime = 0;
+    let lowFpsStreakSec = 0;
 
     function animate() {
-      requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
+      if (document.hidden || isLightweightMode()) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(animate);
+      const rawDt = clock.getDelta();
+      const dt = Math.min(rawDt, 0.05);
       const elapsed = clock.elapsedTime;
       const damp = 1 - Math.exp(-8.0 * dt);
+
+      // Auto-FPS Watchdog: auto-engage Eco GPU Mode if FPS < 35 for > 1.0s
+      if (!ecoMode && elapsed > 0.6 && rawDt > 0) {
+        fpsFrameCount++;
+        fpsAccumTime += rawDt;
+        if (fpsAccumTime >= 0.5) {
+          const currentFps = fpsFrameCount / fpsAccumTime;
+          if (currentFps < 35) {
+            lowFpsStreakSec += fpsAccumTime;
+            if (lowFpsStreakSec >= 1.0) {
+              setEcoMode(true, true);
+              showToast('Auto-Eco GPU Mode Enabled (FPS Guard)');
+            }
+          } else {
+            lowFpsStreakSec = 0;
+          }
+          fpsFrameCount = 0;
+          fpsAccumTime = 0;
+        }
+      }
 
       mouseSmooth.lerp(mouseTarget, damp);
       smoothScrollProgress = THREE.MathUtils.lerp(smoothScrollProgress, targetScrollProgress, damp);
@@ -1737,33 +1867,34 @@
       if (!introComplete) {
         introElapsed += dt;
         const t = introElapsed;
+        const tScaled = t * (7.2 / INTRO_DURATION);
 
         // Render Lain-inspired ASCII art layer cleanly in background
         renderAsciiIntroFrame(t, elapsed);
 
         let actIndex = 1, targetFov = 50;
-        if (t < 1.4) { actIndex = 1; targetFov = 52; }
-        else if (t < 3.5) { actIndex = 2; targetFov = 56; }
-        else if (t < 4.6) { actIndex = 3; targetFov = 44; }
-        else if (t < 5.7) { actIndex = 4; targetFov = 62; }
+        if (tScaled < 1.4) { actIndex = 1; targetFov = 52; }
+        else if (tScaled < 3.5) { actIndex = 2; targetFov = 56; }
+        else if (tScaled < 4.6) { actIndex = 3; targetFov = 44; }
+        else if (tScaled < 5.7) { actIndex = 4; targetFov = 62; }
         else { actIndex = 5; targetFov = 46; }
 
-        if (actIndex !== lastActIndex) { lastActIndex = actIndex; triggerGlitch(0.85); }
+        if (actIndex !== lastActIndex) { lastActIndex = actIndex; triggerGlitch(0.75); }
 
         camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, damp * 1.5);
         camera.updateProjectionMatrix();
 
-        const camAngle = t * 0.35;
+        const camAngle = tScaled * 0.35;
         camera.position.x = Math.sin(camAngle) * 2.0;
         camera.position.y = 0.55 + Math.cos(camAngle * 1.3) * 0.7;
-        camera.position.z = 11.2 + Math.cos(t * 0.6) * 1.0;
+        camera.position.z = 11.2 + Math.cos(tScaled * 0.6) * 1.0;
         camera.lookAt(0, 0, 0);
 
-        const isBurst = t >= 4.5 && t < 5.7;
-        const isVortex = t >= 5.6;
-        const burstFactor = isBurst ? Math.sin(((t - 4.5) / 1.2) * Math.PI) * 5.4 : 0;
-        const vortexProgress = isVortex ? THREE.MathUtils.clamp((t - 5.6) / 1.5, 0, 1) : 0;
-        const herdTighten = (t >= 1.4 && t < 4.5) ? THREE.MathUtils.clamp((t - 1.4) / 2.1, 0, 1) * 0.45 : 0;
+        const isBurst = tScaled >= 4.5 && tScaled < 5.7;
+        const isVortex = tScaled >= 5.6;
+        const burstFactor = isBurst ? Math.sin(((tScaled - 4.5) / 1.2) * Math.PI) * 5.4 : 0;
+        const vortexProgress = isVortex ? THREE.MathUtils.clamp((tScaled - 5.6) / 1.5, 0, 1) : 0;
+        const herdTighten = (tScaled >= 1.4 && tScaled < 4.5) ? THREE.MathUtils.clamp((tScaled - 1.4) / 2.1, 0, 1) * 0.45 : 0;
 
         particleUniforms.uHerd.value = herdTighten;
         particleUniforms.uBurst.value = burstFactor;
@@ -1789,7 +1920,7 @@
           shardMesh.instanceMatrix.needsUpdate = true;
         } else shardMesh.visible = false;
 
-        const beaconFade = t < 4.5 ? 1.0 : Math.max(0, 1 - (t - 4.5) / 0.8);
+        const beaconFade = tScaled < 4.5 ? 1.0 : Math.max(0, 1 - (tScaled - 4.5) / 0.8);
         beaconGroup.visible = beaconFade > 0.01;
         if (beaconGroup.visible) {
           filamentMat.opacity = 0.7 * beaconFade;
@@ -1808,9 +1939,9 @@
           filamentGeo.attributes.position.needsUpdate = true;
         }
 
-        if (t >= 1.2 && t < 3.9) {
+        if (tScaled >= 1.2 && tScaled < 3.9) {
           falconGroup.visible = true;
-          const fProg = THREE.MathUtils.clamp((t - 1.2) / 2.4, 0, 1);
+          const fProg = THREE.MathUtils.clamp((tScaled - 1.2) / 2.4, 0, 1);
           const sweepAngle = fProg * Math.PI * 1.75 - 1.2;
           const dist = THREE.MathUtils.lerp(9.0, 3.1, Math.sin(fProg * Math.PI * 0.5));
           falconGroup.position.set(Math.cos(sweepAngle) * dist, Math.sin(fProg * Math.PI * 2.2) * 0.95, Math.sin(sweepAngle) * dist);
@@ -1825,23 +1956,23 @@
           wingmanR.position.set(Math.cos(wAng + Math.PI) * 4.0, -0.85, Math.sin(wAng + Math.PI) * 4.0); wingmanR.lookAt(stageGroup.position);
         } else { falconGroup.visible = false; wingmanL.visible = false; wingmanR.visible = false; }
 
-        if (t >= 3.4 && t < 4.8) {
+        if (tScaled >= 3.4 && tScaled < 4.8) {
           containmentGroup.visible = true;
-          const cIn = THREE.MathUtils.clamp((t - 3.4) / 0.45, 0, 1), cOut = t > 4.4 ? Math.max(0, 1 - (t - 4.4) / 0.4) : 1;
+          const cIn = THREE.MathUtils.clamp((tScaled - 3.4) / 0.45, 0, 1), cOut = tScaled > 4.4 ? Math.max(0, 1 - (tScaled - 4.4) / 0.4) : 1;
           const op = cIn * cOut;
           containmentRings.forEach((ring, idx) => { ring.material.opacity = op; ring.rotation.x += dt*(2.6+idx*0.8); ring.rotation.y += dt*(2.0-idx*0.5); });
         } else containmentGroup.visible = false;
 
-        if (t >= 4.5 && t < 5.8) {
-          const sProg = (t - 4.5) / 1.3;
+        if (tScaled >= 4.5 && tScaled < 5.8) {
+          const sProg = (tScaled - 4.5) / 1.3;
           shockCyan.visible = true; shockGold.visible = true;
           shockCyan.scale.setScalar(0.5 + sProg * 10.5); shockCyan.material.opacity = Math.max(0, 1 - sProg);
           shockGold.scale.setScalar(0.3 + sProg * 9.0); shockGold.material.opacity = Math.max(0, 1 - sProg * 1.1);
         } else { shockCyan.visible = false; shockGold.visible = false; }
 
-        if (t >= 5.6) {
+        if (tScaled >= 5.6) {
           anomalyGroup.visible = true;
-          const aProg = THREE.MathUtils.clamp((t - 5.6) / 1.5, 0, 1);
+          const aProg = THREE.MathUtils.clamp((tScaled - 5.6) / 1.5, 0, 1);
           anomalyUniforms.uOpacity.value = aProg;
           anomalyGroup.scale.setScalar(0.35 + aProg * 0.65);
           anomalyGroup.rotation.y = elapsed * 0.55;
@@ -1897,8 +2028,35 @@
       composer.render();
     }
 
-    updateScrollProgress();
-    animate();
+    function startOrSyncEngine() {
+      updateScrollProgress();
+      if (isLightweightMode()) {
+        finishIntro();
+        telemetryMode.textContent = 'ORBITAL LITE';
+        ecoToggleBtn.textContent = 'GPU: LITE';
+        return;
+      }
+      if (!rafId && !document.hidden) {
+        clock.getDelta();
+        animate();
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId && !isLightweightMode()) {
+        clock.getDelta();
+        animate();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!isLightweightMode() && !rafId && !document.hidden) {
+        clock.getDelta();
+        animate();
+      }
+    });
+
+    startOrSyncEngine();
   </script>
 </body>
 </html>
