@@ -14,24 +14,76 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rk-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
-    :root {
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
       --bg-canvas: #16161a;
+      --bg-rail: #121216;
+      --bg-mobile-header: rgba(18, 18, 22, 0.92);
       --bg-elevated: #1e1e24;
       --bg-offset: #26262e;
       --bg-inset: #131317;
+      --bg-hover-subtle: #1b1b21;
+      --bg-ghost-hover: rgba(255, 255, 255, 0.05);
+      --dot-color: rgba(255, 255, 255, 0.055);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-medium: rgba(255, 255, 255, 0.16);
       --border-strong: rgba(255, 255, 255, 0.30);
+      --border-btn-outline: rgba(255, 255, 255, 0.24);
+      --border-crest: rgba(255, 255, 255, 0.28);
       --text-primary: #ffffff;
       --text-body: #d4d4d8;
       --text-muted: #9ca3af;
+      --accent-solid: #ffffff;
+      --accent-contrast: #16161a;
+      --scrollbar-thumb: #3f3f46;
+      --shadow-hero: 0 22px 44px rgba(0, 0, 0, 0.42);
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.28);
+      --shadow-toast: 0 12px 30px rgba(0, 0, 0, 0.5);
       --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --sidebar-width: 88px;
       --mobile-header-h: 60px;
       --content-max: 860px;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #f6f6f7;
+      --bg-rail: #ffffff;
+      --bg-mobile-header: rgba(255, 255, 255, 0.92);
+      --bg-elevated: #ffffff;
+      --bg-offset: #e5e7eb;
+      --bg-inset: #f1f2f4;
+      --bg-hover-subtle: #e9eaee;
+      --bg-ghost-hover: rgba(17, 24, 39, 0.05);
+      --dot-color: rgba(17, 24, 39, 0.075);
+      --border-subtle: rgba(17, 24, 39, 0.10);
+      --border-medium: rgba(17, 24, 39, 0.18);
+      --border-strong: rgba(17, 24, 39, 0.34);
+      --border-btn-outline: rgba(17, 24, 39, 0.24);
+      --border-crest: rgba(17, 24, 39, 0.26);
+      --text-primary: #111827;
+      --text-body: #374151;
+      --text-muted: #6b7280;
+      --accent-solid: #111827;
+      --accent-contrast: #ffffff;
+      --scrollbar-thumb: #cbd5e1;
+      --shadow-hero: 0 18px 40px rgba(17, 24, 39, 0.08);
+      --shadow-card: 0 12px 28px rgba(17, 24, 39, 0.07);
+      --shadow-toast: 0 12px 28px rgba(17, 24, 39, 0.18);
     }
 
     *, *::before, *::after {
@@ -48,7 +100,7 @@
       line-height: 1.75;
       overflow-x: hidden;
       scrollbar-width: thin;
-      scrollbar-color: #3f3f46 var(--bg-canvas);
+      scrollbar-color: var(--scrollbar-thumb) var(--bg-canvas);
     }
 
     body {
@@ -69,7 +121,7 @@
       bottom: 0;
       width: var(--sidebar-width);
       z-index: 60;
-      background: #121216;
+      background: var(--bg-rail);
       border-right: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
@@ -90,14 +142,14 @@
       font-family: var(--font-display);
       font-size: 0.92rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
       text-decoration: none;
       letter-spacing: -0.02em;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .rail-brand:hover {
-      border-color: #ffffff;
+      border-color: var(--accent-solid);
       transform: translateY(-1px);
     }
 
@@ -136,13 +188,13 @@
     }
 
     .rail-link:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      background: var(--bg-ghost-hover);
     }
 
     .rail-link.active {
-      background: #ffffff;
-      color: #16161a;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
       font-weight: 700;
     }
 
@@ -157,7 +209,7 @@
       border-radius: 12px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-medium);
-      color: #ffffff;
+      color: var(--text-primary);
       text-decoration: none;
       font-family: var(--font-display);
       font-size: 0.66rem;
@@ -166,9 +218,9 @@
     }
 
     .rail-cv-btn:hover {
-      background: #ffffff;
-      color: #16161a;
-      border-color: #ffffff;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
+      border-color: var(--accent-solid);
     }
 
     .rail-cv-btn svg {
@@ -186,7 +238,7 @@
       right: 0;
       height: var(--mobile-header-h);
       z-index: 60;
-      background: rgba(18, 18, 22, 0.92);
+      background: var(--bg-mobile-header);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
@@ -200,7 +252,7 @@
       align-items: center;
       gap: 0.6rem;
       text-decoration: none;
-      color: #ffffff;
+      color: var(--text-primary);
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 0.98rem;
@@ -224,8 +276,8 @@
       gap: 0.4rem;
       padding: 0.44rem 0.95rem;
       border-radius: 9999px;
-      background: #ffffff;
-      color: #16161a;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
       font-family: var(--font-display);
       font-size: 0.78rem;
       font-weight: 700;
@@ -245,7 +297,7 @@
       right: 0;
       height: 2px;
       z-index: 70;
-      background: #ffffff;
+      background: var(--accent-solid);
       transform-origin: left center;
       transform: scaleX(0);
       pointer-events: none;
@@ -280,8 +332,8 @@
       gap: 0.45rem;
       padding: 0.38rem 1rem;
       border-radius: 9999px;
-      background: #ffffff;
-      color: #16161a;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
       font-family: var(--font-display);
       font-size: 0.76rem;
       font-weight: 700;
@@ -315,9 +367,9 @@
       gap: 0.55rem;
       padding: 0.82rem 1.65rem;
       border-radius: 9999px;
-      background: #ffffff;
-      color: #16161a;
-      border: 1px solid #ffffff;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
+      border: 1px solid var(--accent-solid);
       font-family: var(--font-display);
       font-size: 0.9rem;
       font-weight: 700;
@@ -339,8 +391,8 @@
       padding: 0.82rem 1.65rem;
       border-radius: 9999px;
       background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--text-primary);
+      border: 1px solid var(--border-btn-outline);
       font-family: var(--font-display);
       font-size: 0.9rem;
       font-weight: 600;
@@ -351,8 +403,8 @@
 
     .btn-outline:hover {
       transform: translateY(-2px);
-      border-color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent-solid);
+      background: var(--bg-ghost-hover);
     }
 
     .btn-white svg,
@@ -381,7 +433,7 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.12;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 0.75rem;
     }
 
@@ -397,7 +449,7 @@
       right: 0;
       bottom: -3px;
       height: 3px;
-      background: #ffffff;
+      background: var(--accent-solid);
       border-radius: 2px;
     }
 
@@ -410,9 +462,9 @@
     }
 
     .hero-role strong {
-      color: #ffffff;
+      color: var(--text-primary);
       font-weight: 700;
-      border-bottom: 2px solid #ffffff;
+      border-bottom: 2px solid var(--accent-solid);
       padding-bottom: 2px;
     }
 
@@ -444,7 +496,7 @@
       border-radius: 50%;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      color: #ffffff;
+      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -455,8 +507,8 @@
 
     .icon-circle-btn:hover {
       transform: translateY(-2px);
-      background: #ffffff;
-      color: #16161a;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
     }
 
     .icon-circle-btn svg {
@@ -490,7 +542,7 @@
       border: 1px solid var(--border-medium);
       border-radius: 18px;
       padding: clamp(1.5rem, 3vw, 2rem);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+      box-shadow: var(--shadow-hero);
     }
 
     .affiliations-row {
@@ -520,7 +572,7 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       flex-shrink: 0;
     }
 
@@ -528,7 +580,7 @@
       font-family: var(--font-display);
       font-size: 0.88rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       line-height: 1.3;
     }
 
@@ -555,7 +607,7 @@
       font-family: var(--font-display);
       font-size: 0.9rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 0.2rem;
     }
 
@@ -589,7 +641,7 @@
       margin: 0 auto 1.15rem;
       border-radius: 50%;
       background: var(--bg-inset);
-      border: 2px solid rgba(255, 255, 255, 0.28);
+      border: 2px solid var(--border-crest);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -601,7 +653,7 @@
       font-size: 1.7rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: #ffffff;
+      color: var(--text-primary);
       line-height: 1;
     }
 
@@ -618,7 +670,7 @@
       font-family: var(--font-display);
       font-size: 1.25rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 0.2rem;
     }
 
@@ -645,7 +697,7 @@
       border-radius: 10px;
       background: var(--bg-inset);
       border: 1px solid var(--border-subtle);
-      color: #ffffff;
+      color: var(--text-primary);
       text-decoration: none;
       font-size: 0.84rem;
       cursor: pointer;
@@ -654,13 +706,13 @@
 
     .quick-contact-item:hover {
       border-color: var(--border-strong);
-      background: #1b1b21;
+      background: var(--bg-hover-subtle);
     }
 
     .quick-contact-item svg {
       width: 15px;
       height: 15px;
-      stroke: #ffffff;
+      stroke: var(--text-primary);
       flex-shrink: 0;
     }
 
@@ -698,14 +750,14 @@
       font-family: var(--font-display);
       font-size: 1.05rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .date-chip {
       font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-primary);
       background: var(--bg-inset);
       border: 1px solid var(--border-medium);
       padding: 0.24rem 0.72rem;
@@ -754,7 +806,7 @@
       font-family: var(--font-display);
       font-size: 1.18rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       line-height: 1.35;
     }
 
@@ -783,19 +835,19 @@
       content: '•';
       position: absolute;
       left: 0;
-      color: #ffffff;
+      color: var(--text-primary);
       font-weight: 700;
     }
 
     .clean-list strong {
-      color: #ffffff;
+      color: var(--text-primary);
       font-weight: 600;
     }
 
     .clean-list code {
       font-family: var(--font-mono);
       font-size: 0.84rem;
-      color: #ffffff;
+      color: var(--text-primary);
       background: var(--bg-inset);
       border: 1px solid var(--border-subtle);
       padding: 0.1rem 0.42rem;
@@ -822,8 +874,8 @@
       font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 700;
-      color: #16161a;
-      background: #ffffff;
+      color: var(--accent-contrast);
+      background: var(--accent-solid);
       padding: 0.2rem 0.62rem;
       border-radius: 9999px;
       white-space: nowrap;
@@ -831,7 +883,7 @@
     }
 
     .honor-pill.subtle {
-      color: #ffffff;
+      color: var(--text-primary);
       background: var(--bg-inset);
       border: 1px solid var(--border-medium);
     }
@@ -858,14 +910,14 @@
     }
 
     .filter-btn:hover {
-      color: #ffffff;
+      color: var(--text-primary);
       border-color: var(--border-strong);
     }
 
     .filter-btn.active {
-      background: #ffffff;
-      color: #16161a;
-      border-color: #ffffff;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
+      border-color: var(--accent-solid);
       font-weight: 700;
     }
 
@@ -878,8 +930,8 @@
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      color: #16161a;
-      background: #ffffff;
+      color: var(--accent-contrast);
+      background: var(--accent-solid);
       padding: 0.26rem 0.75rem;
       border-radius: 9999px;
       white-space: nowrap;
@@ -890,7 +942,7 @@
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      color: #ffffff;
+      color: var(--text-primary);
       background: var(--bg-inset);
       border: 1px solid var(--border-strong);
       padding: 0.26rem 0.75rem;
@@ -933,7 +985,7 @@
       border-radius: 9999px;
       background: var(--bg-inset);
       border: 1px solid var(--border-medium);
-      color: #ffffff;
+      color: var(--text-primary);
       font-family: var(--font-display);
       font-size: 0.8rem;
       font-weight: 600;
@@ -942,9 +994,9 @@
     }
 
     .repo-pill-link:hover {
-      background: #ffffff;
-      color: #16161a;
-      border-color: #ffffff;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
+      border-color: var(--accent-solid);
     }
 
     .repo-pill-link svg {
@@ -980,12 +1032,12 @@
     }
 
     .bench-drawer summary:hover {
-      color: #ffffff;
+      color: var(--text-primary);
       border-color: var(--border-strong);
     }
 
     .bench-drawer[open] summary {
-      color: #ffffff;
+      color: var(--text-primary);
       border-color: var(--border-strong);
       margin-bottom: 0.85rem;
     }
@@ -1023,7 +1075,7 @@
     }
 
     .bench-table td strong {
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .bench-note {
@@ -1047,7 +1099,7 @@
       font-family: var(--font-display);
       font-size: 1.04rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 0.95rem;
     }
 
@@ -1069,7 +1121,7 @@
     }
 
     .skill-chip:hover {
-      color: #ffffff;
+      color: var(--text-primary);
       border-color: var(--border-strong);
     }
 
@@ -1089,7 +1141,7 @@
       font-size: clamp(1.65rem, 3vw, 2.2rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 0.75rem;
     }
 
@@ -1119,14 +1171,14 @@
     }
 
     .contact-links-row a {
-      color: #ffffff;
+      color: var(--text-primary);
       text-decoration: none;
       border-bottom: 1px solid var(--border-medium);
       padding-bottom: 2px;
     }
 
     .contact-links-row a:hover {
-      border-color: #ffffff;
+      border-color: var(--accent-solid);
     }
 
     .footer-bar {
@@ -1148,14 +1200,14 @@
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       z-index: 100;
-      background: #ffffff;
-      color: #16161a;
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
       font-family: var(--font-display);
       font-size: 0.84rem;
       font-weight: 700;
       padding: 0.6rem 1.25rem;
       border-radius: 9999px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow-toast);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1198,6 +1250,233 @@
       .domains-grid,
       .skills-two-col {
         grid-template-columns: 1fr;
+      }
+    }
+
+    /* Visual polish: subtle depth, focus states, tabular numerals & mobile ergonomics */
+    .hero-section {
+      position: relative;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: -12px -12px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0.99) 100%);
+    }
+
+    .bench-table,
+    .date-chip {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clean-card:hover {
+      box-shadow: var(--shadow-card);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent-solid);
+      outline-offset: 2px;
+    }
+
+    .footer-top-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-top-link:hover {
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .filter-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        scrollbar-width: none;
+      }
+      .filter-row::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+  
+    /* Smooth Theme Switching & Toggle Controls */
+    body,
+    .side-rail,
+    .mobile-header,
+    .clean-card,
+    .layered-card-front,
+    .layered-card-back,
+    .monogram-card,
+    .edu-highlight-card,
+    .contact-panel,
+    .affil-box,
+    .domain-cell,
+    .quick-contact-item,
+    .skill-chip,
+    .stack-pill,
+    .date-chip,
+    .bench-table-wrap,
+    .filter-btn,
+    .repo-pill-link,
+    .rail-cv-btn,
+    .rail-theme-btn,
+    .mobile-theme-btn {
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .rail-bottom-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .rail-theme-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      width: 68px;
+      padding: 0.52rem 0.25rem;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rail-theme-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+      background: var(--bg-ghost-hover);
+    }
+
+    .rail-theme-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+    }
+
+    .mobile-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mobile-theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-theme-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .mobile-theme-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+    }
+
+    /* Show sun in dark mode (click for light), moon in light mode (click for dark) */
+    [data-theme="dark"] .icon-moon,
+    :root:not([data-theme="light"]) .icon-moon {
+      display: none;
+    }
+    [data-theme="light"] .icon-sun {
+      display: none;
+    }
+    [data-theme="light"] .icon-moon {
+      display: block;
+    }
+    [data-theme="dark"] .icon-sun,
+    :root:not([data-theme="light"]) .icon-sun {
+      display: block;
+    }
+
+    .top-theme-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      z-index: 65;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.52rem 1rem;
+      border-radius: 9999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .top-theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-solid);
+      background: var(--accent-solid);
+      color: var(--accent-contrast);
+    }
+
+    .top-theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .top-theme-toggle {
+        display: none;
       }
     }
   </style>
@@ -1261,11 +1540,23 @@
       <span class="mobile-brand-box">RK</span>
       <span>Rami Kherroubi</span>
     </a>
-    <a href="./Rami_Kherroubi_CV.pdf" download="Rami_Kherroubi_CV.pdf" class="mobile-cv-pill">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Download CV</span>
-    </a>
+    <div class="mobile-header-actions">
+      <button type="button" id="mobile-theme-toggle" class="mobile-theme-btn" data-theme-toggle aria-label="Toggle light or dark mode" title="Toggle Light / Dark Mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a href="./Rami_Kherroubi_CV.pdf" download="Rami_Kherroubi_CV.pdf" class="mobile-cv-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download CV</span>
+      </a>
+    </div>
   </header>
+
+  <button type="button" id="top-theme-toggle" class="top-theme-toggle" data-theme-toggle aria-label="Toggle light or dark mode" title="Switch to Light / Dark Mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <span class="theme-toggle-label">Light mode</span>
+  </button>
 
   <div id="scroll-progress-bar" aria-hidden="true"></div>
 
@@ -1392,7 +1683,7 @@
               </div>
               <div class="edu-degree">Engineering Cycle in Autonomous and Embedded Systems (2CS) &bull; Sidi Abdellah, Algiers</div>
               <ul class="clean-list">
-                <li><strong>Coursework:</strong> Operating Systems, Microprocessors, Embedded Linux, ARM/x86 Assembly, Machine Learning, Signal Processing, Quantum Computing.</li>
+                <li><strong>Coursework:</strong> Operating Systems, Microprocessors, Embedded Linux, ARM/x86 Assembly, Machine Learning, Signal Processing.</li>
                 <li><strong>Languages:</strong> Arabic (Native), English (Intermediate to Advanced), French (Intermediate).</li>
               </ul>
             </div>
@@ -1563,7 +1854,7 @@
           </article>
 
           <!-- 3. Tri-Tiltrotor VTOL UAV for Long-Range Water Quality Monitoring -->
-          <article class="clean-card project-item" data-tags="uav-embedded space-ai">
+          <article class="clean-card project-item" data-tags="uav-embedded">
             <div class="card-top-row">
               <h3 class="card-heading">Tri-Tiltrotor VTOL UAV for Long-Range Water Quality Monitoring</h3>
               <span class="role-pill-private">PRIVATE // CAPSTONE</span>
@@ -1573,11 +1864,10 @@
               <span class="stack-pill">FreeRTOS</span>
               <span class="stack-pill">C</span>
               <span class="stack-pill">JSBSim 6-DOF</span>
-              <span class="stack-pill">TinyML</span>
             </div>
             <ul class="clean-list">
-              <li><strong>Lead Embedded &amp; Edge AI Engineer:</strong> Architected a decoupled <code>FreeRTOS</code> flight controller and HAL managing hover-to-cruise rotor transitions (<code>0&deg;</code> to <code>90&deg;</code>), stall-protected conversion corridors, and rear lift-motor shutdown in cruise.</li>
-              <li>Coupled the native C flight core (<code>libvtol.so</code>) at <strong>250 Hz</strong> with a 6-DOF JSBSim physics model to validate autonomous transitions, landing, and onboard Edge AI water quality inference.</li>
+              <li><strong>Lead Embedded Engineer:</strong> Architected a decoupled <code>FreeRTOS</code> flight controller and HAL managing hover-to-cruise rotor transitions (<code>0&deg;</code> to <code>90&deg;</code>), stall-protected conversion corridors, and rear lift-motor shutdown in cruise.</li>
+              <li>Coupled the native C flight core (<code>libvtol.so</code>) at <strong>250 Hz</strong> with a 6-DOF JSBSim physics model to validate autonomous transitions and landing.</li>
             </ul>
             <div class="project-actions">
               <details class="bench-drawer">
@@ -1827,7 +2117,7 @@
 
       <footer class="footer-bar">
         <span>&copy; 2026 Rami Kherroubi &mdash; Embedded Systems &amp; Edge AI Engineer</span>
-        <span>NHSAST &bull; Algiers, Algeria</span>
+        <span>NHSAST &bull; Algiers, Algeria &bull; <a href="#hero" class="footer-top-link">Back to top &uarr;</a></span>
       </footer>
     </div>
   </main>
@@ -1920,6 +2210,48 @@
           });
         });
       });
+
+      const cardsToReveal = document.querySelectorAll('.clean-card, .edu-highlight-card, .contact-panel');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        cardsToReveal.forEach((card) => {
+          card.classList.add('reveal');
+          revealObserver.observe(card);
+        });
+      }
+
+      const toggleButtons = document.querySelectorAll('[data-theme-toggle]');
+      const toggleLabels = document.querySelectorAll('.theme-toggle-label');
+
+      function applyTheme(theme) {
+        const next = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        toggleLabels.forEach((el) => {
+          el.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+        });
+        toggleButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(next === 'light'));
+          btn.setAttribute('title', next === 'dark' ? 'Switch to Light mode' : 'Switch to Dark mode');
+        });
+        try {
+          localStorage.setItem('rk-theme', next);
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      }
+
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+      toggleButtons.forEach((btn) => btn.addEventListener('click', toggleTheme));
     })();
   </script>
 </body>
